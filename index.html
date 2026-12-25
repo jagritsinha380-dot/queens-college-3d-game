@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PM SHREE राजकीय क्वीन्स इण्टर कालेज वाराणसी — 3D Campus (30 Rooms)</title>
+<title>PM SHREE राजकीय क्वीन्स इण्टर कालेज वाराणसी — Ultimate 3D Simulator</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; }
@@ -11,186 +11,193 @@
 
   /* Start Screen */
   #start-screen {
-    position: fixed; inset: 0; z-index: 50;
-    background: linear-gradient(135deg, rgba(127, 29, 29, 0.94), rgba(15, 23, 42, 0.96));
+    position: fixed; inset: 0; z-index: 60;
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.95), rgba(15, 23, 42, 0.97));
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 20px; text-align: center; backdrop-filter: blur(6px);
+    padding: 18px; text-align: center; backdrop-filter: blur(6px);
   }
-  .badge { background: #f59e0b; color: #1e293b; font-weight: 800; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
-  #start-screen h1 { font-size: clamp(22px, 5vw, 38px); font-weight: 800; line-height: 1.2; color: #fef3c7; margin-bottom: 6px; }
-  #start-screen h2 { font-size: clamp(14px, 3vw, 19px); font-weight: 600; color: #fde68a; margin-bottom: 16px; }
-  .feature-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 600px; margin-bottom: 22px; }
-  .chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 11px; font-size: 12px; color: #f1f5f9; }
+  .badge { background: #f59e0b; color: #0f172a; font-weight: 800; font-size: 11.5px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  #start-screen h1 { font-size: clamp(21px, 4.8vw, 36px); font-weight: 800; color: #fef3c7; margin-bottom: 4px; }
+  #start-screen h2 { font-size: clamp(13px, 2.8vw, 18px); font-weight: 600; color: #fde68a; margin-bottom: 14px; }
+  .feature-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 660px; margin-bottom: 20px; }
+  .chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 4px 10px; font-size: 11.5px; color: #f1f5f9; }
   #start-btn {
-    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff;
-    border: none; border-radius: 14px; padding: 14px 36px; font-size: 18px; font-weight: 800;
-    cursor: pointer; box-shadow: 0 10px 25px rgba(234, 88, 12, 0.45); transition: transform 0.15s;
+    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+    border: none; border-radius: 14px; padding: 13px 34px; font-size: 17px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 10px 25px rgba(234,88,12,0.45);
   }
-  #start-btn:hover { transform: scale(1.04); }
-  #start-btn:active { transform: scale(0.97); }
-  .hint-small { margin-top: 12px; font-size: 12px; color: #cbd5e1; max-width: 520px; }
+  .hint-small { margin-top: 12px; font-size: 11.5px; color: #cbd5e1; max-width: 540px; }
 
   /* HUD */
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
-  .hud-top { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px; gap: 8px; flex-wrap: wrap; }
+  .hud-top { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px; gap: 6px; flex-wrap: wrap; }
   .hud-card {
-    background: rgba(15, 23, 42, 0.80); backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.18); border-radius: 12px;
-    padding: 8px 12px; pointer-events: auto;
+    background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: 11px;
+    padding: 7px 11px; pointer-events: auto;
   }
-  .zone-title { font-size: 14px; font-weight: 800; color: #fde68a; }
-  .zone-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
-  .stats-row { display: flex; gap: 12px; align-items: center; font-size: 12.5px; font-weight: 700; flex-wrap: wrap; }
-  .stat-xp { color: #38bdf8; }
-  .stat-en { color: #4ade80; }
-  .stat-rm { color: #fbbf24; }
-  .stat-fl { color: #f472b6; }
-  .top-btns { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .zone-title { font-size: 13.5px; font-weight: 800; color: #fde68a; }
+  .zone-sub { font-size: 10.5px; color: #cbd5e1; margin-top: 1px; }
+  .stats-row { display: flex; gap: 10px; align-items: center; font-size: 12px; font-weight: 700; flex-wrap: wrap; }
+  .top-btns { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
   .mini-btn {
     background: rgba(255,255,255,0.14); color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 8px; padding: 4px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
-  .mini-btn:hover { background: rgba(255,255,255,0.24); }
   .mini-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+  .mini-btn.green { background: #16a34a; color: #052e16; border-color: #4ade80; }
+  .mini-btn.blue { background: #0284c7; color: #f0f9ff; border-color: #38bdf8; }
 
-  /* Interaction Prompt */
+  /* Map / Teleport / Schedule Drawer */
+  #map-bar {
+    position: fixed; top: 96px; left: 8px; display: none; flex-direction: column; gap: 3px;
+    background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 12px; padding: 8px; pointer-events: auto; z-index: 25;
+    max-width: 245px; max-height: 64vh; overflow-y: auto;
+  }
+  .tp-head { font-size: 10.5px; color: #fde68a; font-weight: 800; margin: 5px 0 2px; text-transform: uppercase; }
+  #map-bar button {
+    background: rgba(255,255,255,0.10); color: #f8fafc; border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 6px; padding: 5px 8px; font-size: 11.5px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  #map-bar button:hover { background: rgba(245,158,11,0.35); }
+
+  /* Interact Banner */
   #interact-banner {
     position: fixed; bottom: 132px; left: 50%; transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.92); border: 2px solid #f59e0b; color: #fef3c7;
-    padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-    display: none; pointer-events: auto; cursor: pointer; z-index: 15;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.45); white-space: nowrap;
+    background: rgba(15, 23, 42, 0.93); border: 2px solid #f59e0b; color: #fef3c7;
+    padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    display: none; pointer-events: auto; cursor: pointer; z-index: 20; white-space: nowrap;
   }
 
-  /* Quick Teleport Drawer */
-  #map-bar {
-    position: fixed; top: 96px; left: 10px; display: none; flex-direction: column; gap: 4px;
-    background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 12px; padding: 9px; pointer-events: auto; z-index: 20; max-width: 230px; max-height: 62vh; overflow-y: auto;
+  /* Toast & PA Announcement Banner */
+  #toast {
+    position: fixed; top: 88px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.95); color: #fef08a; border: 1px solid #facc15;
+    padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    z-index: 45; display: none; pointer-events: none; max-width: 92vw; text-align: center;
   }
-  #map-bar .tp-head { font-size: 11px; color: #fde68a; font-weight: 800; margin: 4px 0 2px; text-transform: uppercase; }
-  #map-bar button {
-    background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 7px; padding: 5px 9px; font-size: 11.5px; font-weight: 600; text-align: left; cursor: pointer;
-  }
-  #map-bar button:hover { background: rgba(245, 158, 11, 0.35); }
 
-  /* Controls */
-  .controls-layer {
-    position: fixed; bottom: 14px; left: 14px; right: 14px;
-    display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+  /* Live Classroom / Assembly / Anthem Panel */
+  #panel {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    width: min(560px, 94vw); background: rgba(15, 23, 42, 0.96);
+    border: 2px solid #22c55e; border-radius: 15px; padding: 13px 15px;
+    z-index: 50; display: none; box-shadow: 0 18px 40px rgba(0,0,0,0.6);
   }
-  .dpad { display: grid; grid-template-columns: 46px 46px 46px; grid-template-rows: 46px 46px 46px; gap: 4px; pointer-events: auto; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .panel-title { font-size: 14.5px; font-weight: 800; color: #86efac; }
+  .panel-timer { background: #14532d; color: #fef08a; font-family: monospace; font-size: 14px; font-weight: 800; padding: 2px 9px; border-radius: 7px; border: 1px solid #22c55e; }
+  .panel-body { background: #052e16; border: 2px solid #78350f; border-radius: 9px; padding: 10px 12px; font-size: 13px; line-height: 1.55; color: #f8fafc; margin-bottom: 9px; max-height: 160px; overflow-y: auto; }
+  .panel-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+  .panel-actions button { background: #334155; color: #fff; border: none; border-radius: 7px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .panel-actions button.primary { background: #22c55e; color: #052e16; }
+  .panel-actions button.amber { background: #f59e0b; color: #0f172a; }
+  .panel-actions button.red { background: #991b1b; color: #fef2f2; }
+
+  /* Touch Controls */
+  .controls-layer { position: fixed; bottom: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 15; }
+  .dpad { display: grid; grid-template-columns: 44px 44px 44px; grid-template-rows: 44px 44px 44px; gap: 4px; pointer-events: auto; }
   .dpad button, .action-btn {
     background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.28);
-    color: #fff; font-size: 18px; font-weight: 800; border-radius: 12px;
-    cursor: pointer; touch-action: none; backdrop-filter: blur(4px);
+    color: #fff; font-size: 17px; font-weight: 800; border-radius: 11px; cursor: pointer; touch-action: none;
   }
   .dpad button:active, .action-btn:active { background: #f59e0b; color: #0f172a; }
-  .dpad-empty { pointer-events: none; opacity: 0; }
-  .actions { display: flex; flex-direction: column; gap: 7px; pointer-events: auto; }
-  .action-btn { padding: 11px 16px; font-size: 13px; border-radius: 999px; }
-  .action-btn.primary { background: rgba(234, 88, 12, 0.9); border-color: #fdba74; }
-
-  /* Toast */
-  #toast {
-    position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.94); color: #fef08a; border: 1px solid #facc15;
-    padding: 7px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-    z-index: 40; display: none; pointer-events: none; white-space: nowrap;
-  }
-
-  /* Modal (Quiz / Info) */
-  #modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 60;
-    display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  #modal-card {
-    background: #0f172a; border: 2px solid #f59e0b; border-radius: 18px;
-    max-width: 460px; width: 100%; padding: 20px; color: #f8fafc;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
-  }
-  #modal-title { font-size: 18px; font-weight: 800; color: #fde68a; margin-bottom: 6px; }
-  #modal-body { font-size: 14px; line-height: 1.5; color: #e2e8f0; margin-bottom: 14px; }
-  .quiz-opt {
-    display: block; width: 100%; text-align: left; margin-bottom: 8px;
-    padding: 10px 13px; border-radius: 10px; background: #1e293b; color: #f8fafc;
-    border: 1px solid #475569; font-size: 14px; font-weight: 600; cursor: pointer;
-  }
-  .quiz-opt:hover { background: #334155; border-color: #f59e0b; }
-  .modal-close {
-    background: #f59e0b; color: #0f172a; border: none; border-radius: 10px;
-    padding: 9px 18px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 4px;
-  }
-  .kbd-hint { font-size: 11px; color: #cbd5e1; text-align: right; margin-top: 3px; }
-  @media (max-width: 600px) { .kbd-hint { display: none; } }
+  .dpad-empty { opacity: 0; pointer-events: none; }
+  .actions { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
+  .action-btn { padding: 10px 15px; font-size: 12.5px; border-radius: 999px; }
+  .action-btn.primary { background: rgba(234,88,12,0.92); border-color: #fdba74; }
 </style>
 </head>
 <body>
 
 <canvas id="game-canvas"></canvas>
 
-<!-- Start Screen -->
 <div id="start-screen">
-  <div class="badge">3D Open Verandah • 30 Real Rooms</div>
+  <div class="badge">Ultimate 3D School Simulator • 500+ Students</div>
   <h1>PM SHREE राजकीय क्वीन्स इण्टर कालेज</h1>
-  <h2>लहुराबीर, वाराणसी — Complete 3-Floor 3D School</h2>
+  <h2>लहुराबीर, वाराणसी — Full Campus + Attached Hostel</h2>
   <div class="feature-chips">
-    <span class="chip">Main Gate + छोटा गेट</span>
-    <span class="chip">साइकिल स्टैंड (12 Bicycles)</span>
-    <span class="chip">30 Walkable Rooms (3 Floors)</span>
-    <span class="chip">Open बरामदा (Verandah)</span>
-    <span class="chip">Real सीढ़ियाँ (Left &amp; Right)</span>
-    <span class="chip">अंदर प्रधानाचार्य कक्ष</span>
-    <span class="chip">Teachers &amp; 30 Quizzes</span>
-    <span class="chip">Night Fairy Lights</span>
+    <span class="chip">Ground Floor: Only Offices &amp; Hall</span>
+    <span class="chip">Indoor Staircases (अंदर सीढ़ियाँ)</span>
+    <span class="chip">100-Seat Big Classrooms</span>
+    <span class="chip">6 Fans + LED + CCTV + Speaker/Room</span>
+    <span class="chip">500+ Assembly Students</span>
+    <span class="chip">2m Prayer + 1m जन गण मन</span>
+    <span class="chip">Teacher Voice + Class Noise</span>
+    <span class="chip">6-8th Free Lunch Line (MDM)</span>
+    <span class="chip">Teacher Cars &amp; Student Cycles</span>
+    <span class="chip">Cycle + Bike/Scooty Stand</span>
+    <span class="chip">Washroom &amp; Water Cooler</span>
+    <span class="chip">Attached Hostel</span>
   </div>
-  <button id="start-btn">स्कूल के अंदर जाएँ (Play)</button>
+  <button id="start-btn">स्कूल सिम्युलेटर शुरू करें (Play)</button>
   <div class="hint-small">Student: White Shirt, Blue Tie, Blue Jeans &bull; PC: WASD / Arrows + Drag + Space + E + N &bull; Mobile: D-Pad &amp; Tap</div>
 </div>
 
-<!-- HUD -->
 <div id="hud">
   <div class="hud-top">
     <div class="hud-card">
       <div class="zone-title" id="zone-name">Main Gate (मुख्य द्वार)</div>
-      <div class="zone-sub" id="zone-desc">PM SHREE Govt. Queen's Inter College, Varanasi</div>
+      <div class="zone-sub" id="zone-sub">Ground Floor: Offices &amp; Hall Only | Classes: 1st &amp; 2nd Floor</div>
       <div class="top-btns">
-        <button class="mini-btn" id="btn-map">Map / Floors</button>
-        <button class="mini-btn" id="btn-night">Night Lights</button>
+        <button class="mini-btn" id="btn-map">Map / Places</button>
+        <button class="mini-btn green" id="btn-assembly">Assembly / राष्ट्रगान</button>
+        <button class="mini-btn blue" id="btn-announce">Principal PA</button>
+        <button class="mini-btn" id="btn-night">Night</button>
         <button class="mini-btn" id="btn-mute">Sound: ON</button>
       </div>
     </div>
     <div class="hud-card">
       <div class="stats-row">
-        <span class="stat-fl" id="fl-val">Ground Floor</span>
-        <span class="stat-xp">XP: <span id="xp-val">0</span></span>
-        <span class="stat-en">Energy: <span id="en-val">100</span>%</span>
-        <span class="stat-rm">Rooms: <span id="rm-val">0</span>/30</span>
+        <span style="color:#f472b6;" id="clk-val">09:00 AM</span>
+        <span style="color:#fde047;" id="per-val">Assembly</span>
+        <span style="color:#38bdf8;">XP: <span id="xp-val">0</span></span>
+        <span style="color:#4ade80;" id="fl-val">Courtyard</span>
       </div>
-      <div class="kbd-hint">WASD/Arrows: Walk &bull; Drag: Camera &bull; Space: Jump &bull; E: Study &bull; N: Night</div>
+      <div class="top-btns">
+        <button class="mini-btn" id="btn-next-period">Next Bell (+30m)</button>
+        <button class="mini-btn" id="btn-lunch">Lunch (MDM 6-8)</button>
+        <button class="mini-btn" id="btn-hall">Hall Program</button>
+      </div>
     </div>
   </div>
 </div>
 
 <div id="map-bar">
-  <div class="tp-head">Outside Campus</div>
-  <button data-tp="0,0,37">Main Gate (मुख्य द्वार)</button>
-  <button data-tp="22,0,32">Cycle Stand (साइकिल स्टैंड)</button>
-  <button data-tp="0,0,22">Inner Small Gate (छोटा गेट)</button>
-  <button data-tp="0,0,2">Courtyard &amp; Flagpole</button>
-  <button data-tp="-24,0,10">Playground (खेल का मैदान)</button>
-  <button data-tp="24,0,10">Canteen (कैंटीन)</button>
-  <div class="tp-head">Inside 3 Floors (Verandah)</div>
-  <button data-tp="0,0.8,-15.5">Ground Floor — Verandah</button>
-  <button data-tp="-3.5,0.8,-22">प्रधानाचार्य कक्ष (Inside!)</button>
-  <button data-tp="-10.5,0.8,-22">स्वामी विवेकानन्द सभागार</button>
-  <button data-tp="0,5.0,-15.5">1st Floor — Class 10–12 &amp; Labs</button>
-  <button data-tp="0,9.2,-15.5">2nd Floor — Smart/Robotics Labs</button>
+  <div class="tp-head">Outside Campus &amp; Vehicles</div>
+  <button data-tp="0,0,46">Main Gate (मुख्य द्वार)</button>
+  <button data-tp="22,0,39">Cycle Stand (साइकिल)</button>
+  <button data-tp="-22,0,39">Bike &amp; Scooty Stand</button>
+  <button data-tp="0,0,28">Inner Small Gate (छोटा गेट)</button>
+  <button data-tp="0,0,8">500-Student Assembly Ground</button>
+  <button data-tp="-32,0,6">Washroom &amp; Water Cooler</button>
+  <button data-tp="32,0,6">Canteen &amp; Mid-Day Meal Line</button>
+  <button data-tp="0,0,-40">Attached Hostel (छात्रावास)</button>
+  <div class="tp-head">Ground Floor (Offices &amp; Hall ONLY)</div>
+  <button data-tp="0,0.8,-14">Ground Verandah (बरामदा)</button>
+  <button data-tp="0,0.8,-22">प्रधानाचार्य कक्ष (Principal Office)</button>
+  <button data-tp="-14,0.8,-22">स्वामी विवेकानन्द सभागार (Hall)</button>
+  <div class="tp-head">1st &amp; 2nd Floor (100-Seat Classes)</div>
+  <button data-tp="0,5.2,-14">1st Floor Verandah (6th–10th)</button>
+  <button data-tp="-11,5.2,-22">Class 6–8 Big Room (100 Seats)</button>
+  <button data-tp="11,5.2,-22">Class 9–10 Big Room (100 Seats)</button>
+  <button data-tp="0,9.6,-14">2nd Floor Verandah (11th–12th)</button>
+  <button data-tp="-11,9.6,-22">Class 11 PCM Room (Sit &amp; Study)</button>
+  <button data-tp="11,9.6,-22">Class 12 / Robotics Lab</button>
 </div>
 
-<button id="interact-banner">Tap / Press E</button>
+<button id="interact-banner">Press E / Tap</button>
 <div id="toast"></div>
+
+<div id="panel">
+  <div class="panel-head">
+    <div class="panel-title" id="panel-title">Live Panel</div>
+    <div class="panel-timer" id="panel-timer">00:00</div>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+  <div class="panel-actions" id="panel-actions"></div>
+</div>
 
 <div class="controls-layer" id="controls-layer" style="display:none;">
   <div class="dpad">
@@ -205,17 +212,8 @@
     <div class="dpad-empty"></div>
   </div>
   <div class="actions">
-    <button class="action-btn primary" id="btn-interact">Study / Talk (E)</button>
+    <button class="action-btn primary" id="btn-interact">Interact / Sit (E)</button>
     <button class="action-btn" id="btn-jump">Jump (Space)</button>
-  </div>
-</div>
-
-<div id="modal-backdrop">
-  <div id="modal-card">
-    <div id="modal-title">Title</div>
-    <div id="modal-body">Body</div>
-    <div id="modal-options"></div>
-    <button class="modal-close" id="modal-close-btn">Close</button>
   </div>
 </div>
 
@@ -224,7 +222,7 @@
 (() => {
   'use strict';
 
-  // ==================== AUDIO SYNTH ====================
+  // ==================== AUDIO & VOICE (Web Audio + SpeechSynthesis) ====================
   let audioCtx = null, muted = false;
   function ensureAudio() {
     if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
@@ -240,17 +238,32 @@
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
     o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
   }
-  function playBell() {
-    playTone(880, 0.35, 'triangle', 0.11);
-    setTimeout(() => playTone(660, 0.4, 'triangle', 0.09), 180);
+  function playSchoolBell() {
+    ensureAudio();
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => playTone(920, 0.28, 'triangle', 0.12), i * 240);
+      setTimeout(() => playTone(680, 0.3, 'triangle', 0.09), i * 240 + 110);
+    }
   }
-  function playQuizSound(ok) {
-    if (ok) { playTone(523, 0.12); setTimeout(() => playTone(659, 0.12), 100); setTimeout(() => playTone(784, 0.22), 200); }
-    else { playTone(220, 0.22, 'sawtooth', 0.06); }
+  function playClassNoise() {
+    if (muted || !audioCtx) return;
+    // Soft murmur/chatter burst when teacher steps out
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => playTone(180 + Math.random() * 160, 0.18, 'sawtooth', 0.025), i * 160);
+    }
+  }
+  function speakVoice(text, lang = 'hi-IN') {
+    if (muted || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang; u.rate = 0.95; u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
   }
 
   // ==================== PROCEDURAL TEXTURES ====================
-  function makeSignTex(title, sub, bg, fg, border, w = 512, h = 128, fs = 34) {
+  function makeSignTex(title, sub, bg, fg, border, w = 512, h = 128, fs = 32) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const ctx = c.getContext('2d');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
@@ -258,17 +271,17 @@
     ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = `bold ${fs}px sans-serif`;
     ctx.fillText(title, w / 2, sub ? h * 0.40 : h * 0.52);
-    if (sub) { ctx.font = `bold ${Math.round(fs * 0.56)}px sans-serif`; ctx.fillText(sub, w / 2, h * 0.75); }
+    if (sub) { ctx.font = `bold ${Math.round(fs * 0.54)}px sans-serif`; ctx.fillText(sub, w / 2, h * 0.74); }
     return new THREE.CanvasTexture(c);
   }
-  function makeBoardTex(title, line1, line2) {
+  function makeBoardTex(title, l1, l2) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 256;
     const ctx = c.getContext('2d');
     ctx.fillStyle = '#14532d'; ctx.fillRect(0, 0, 512, 256);
     ctx.strokeStyle = '#78350f'; ctx.lineWidth = 14; ctx.strokeRect(7, 7, 498, 242);
-    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(title, 28, 58);
-    ctx.fillStyle = '#f8fafc'; ctx.font = '24px sans-serif';
-    ctx.fillText(line1, 28, 122); ctx.fillText(line2, 28, 172);
+    ctx.fillStyle = '#fde68a'; ctx.font = 'bold 28px sans-serif'; ctx.fillText(title, 26, 56);
+    ctx.fillStyle = '#f8fafc'; ctx.font = '23px sans-serif';
+    ctx.fillText(l1, 26, 120); ctx.fillText(l2, 26, 170);
     return new THREE.CanvasTexture(c);
   }
   function makeTileTex(c1, c2, rep = 10) {
@@ -281,24 +294,20 @@
     return t;
   }
 
-  // ==================== SCENE & LIGHTS ====================
+  // ==================== SCENE, CAMERA, RENDERER ====================
   const canvas = document.getElementById('game-canvas');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
 
   const scene = new THREE.Scene();
-  const DAY_SKY = new THREE.Color(0xcce6f4);
-  const NIGHT_SKY = new THREE.Color(0x0b1021);
+  const DAY_SKY = new THREE.Color(0xcce6f4), NIGHT_SKY = new THREE.Color(0x0b1021);
   scene.background = DAY_SKY.clone();
-  scene.fog = new THREE.Fog(0xcce6f4, 52, 130);
+  scene.fog = new THREE.Fog(0xcce6f4, 65, 165);
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.2, 260);
 
-  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.2, 220);
-
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.78); scene.add(ambientLight);
-  const sunLight = new THREE.DirectionalLight(0xfffbeb, 0.85);
-  sunLight.position.set(25, 42, 30); sunLight.castShadow = true; scene.add(sunLight);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.80); scene.add(ambientLight);
+  const sunLight = new THREE.DirectionalLight(0xfffbeb, 0.82); sunLight.position.set(28, 48, 35); scene.add(sunLight);
 
   // Materials
   const matCream = new THREE.MeshStandardMaterial({ color: 0xf1dca7, roughness: 0.8 });
@@ -311,522 +320,558 @@
   const matDark = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.65 });
   const matWood = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
   const matMetal = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.5 });
-  const matFloorIn = new THREE.MeshStandardMaterial({ map: makeTileTex('#e5e7eb', '#d1d5db', 4), roughness: 0.82 });
-  const matGround = new THREE.MeshStandardMaterial({ map: makeTileTex('#d8ccb6', '#cfc1a7', 14), roughness: 0.96 });
-  const matGrass = new THREE.MeshStandardMaterial({ color: 0x3b8c40, roughness: 0.92 });
+  const matFloorIn = new THREE.MeshStandardMaterial({ map: makeTileTex('#e5e7eb', '#d1d5db', 5), roughness: 0.82 });
+  const matGround = new THREE.MeshStandardMaterial({ map: makeTileTex('#d8ccb6', '#cfc1a7', 16), roughness: 0.96 });
   const matSlab = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.85 });
+  const matLED = new THREE.MeshBasicMaterial({ color: 0xf0f9ff });
+  const matRedDot = new THREE.MeshBasicMaterial({ color: 0xef4444 });
 
-  // ==================== COLLISION & HEIGHT ENGINE ====================
-  const wallColliders = []; // { minX, maxX, minZ, maxZ, minY, maxY }
-  const floorZones = [];    // { minX, maxX, minZ, maxZ, y }
-  const ramps = [];         // { minX, maxX, minZ, maxZ, yStart, yEnd, axis, zStart, zEnd }
-  const fairyLights = [];
-  const nightPointLights = [];
+  // ==================== WORLD HELPERS ====================
+  const wallColliders = [], floorZones = [], ramps = [], fans = [], cctvDots = [], fairyLights = [];
 
   function addWall(w, h, d, x, y, z, mat, solid = true) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-    m.position.set(x, y, z);
-    m.receiveShadow = true;
-    scene.add(m);
-    if (solid) {
-      wallColliders.push({
-        minX: x - w / 2, maxX: x + w / 2,
-        minZ: z - d / 2, maxZ: z + d / 2,
-        minY: y - h / 2, maxY: y + h / 2
-      });
-    }
+    m.position.set(x, y, z); scene.add(m);
+    if (solid) wallColliders.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, minY: y - h / 2, maxY: y + h / 2 });
     return m;
   }
-
-  function addFloorSlab(w, d, x, topY, z, mat = matSlab, thick = 0.28) {
+  function addSlab(w, d, x, topY, z, mat = matSlab, thick = 0.28) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, thick, d), mat);
-    m.position.set(x, topY - thick / 2, z);
-    m.receiveShadow = true;
-    scene.add(m);
+    m.position.set(x, topY - thick / 2, z); scene.add(m);
     floorZones.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, y: topY });
     return m;
   }
-
-  function addSign(title, sub, x, y, z, rotY, w, h, bg, fg, border, fs = 32) {
-    const mat = new THREE.MeshStandardMaterial({ map: makeSignTex(title, sub, bg, fg, border, 512, 128, fs), roughness: 0.5 });
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
-    m.position.set(x, y, z); m.rotation.y = rotY;
-    scene.add(m);
-    return m;
+  function addSign(title, sub, x, y, z, rotY, w, h, bg, fg, border, fs = 30) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: makeSignTex(title, sub, bg, fg, border, 512, 128, fs), roughness: 0.5 }));
+    m.position.set(x, y, z); m.rotation.y = rotY; scene.add(m); return m;
   }
-
-  // Real 3D Staircase with visual steps + smooth walkable ramp math
-  function addStaircase(xCenter, width, zBottom, zTop, yBottom, yTop, matStep = matSlab) {
-    const steps = 12;
-    const dz = (zTop - zBottom) / steps;
-    const dy = (yTop - yBottom) / steps;
+  function addStair(cx, width, zBot, zTop, yBot, yTop) {
+    const steps = 14, dz = (zTop - zBot) / steps, dy = (yTop - yBot) / steps;
     for (let i = 0; i < steps; i++) {
-      const sz = zBottom + dz * (i + 0.5);
-      const sy = yBottom + dy * (i + 1);
-      const m = new THREE.Mesh(new THREE.BoxGeometry(width, Math.abs(dy) + 0.18, Math.abs(dz) + 0.04), matStep);
-      m.position.set(xCenter, sy - (Math.abs(dy) + 0.18) / 2, sz);
-      m.receiveShadow = true;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(width, Math.abs(dy) + 0.16, Math.abs(dz) + 0.05), matSlab);
+      m.position.set(cx, yBot + dy * (i + 1) - (Math.abs(dy) + 0.16) / 2, zBot + dz * (i + 0.5));
       scene.add(m);
     }
-    // Maroon handrails on both sides
-    const len = Math.hypot(zTop - zBottom, yTop - yBottom);
-    const angle = Math.atan2(yTop - yBottom, Math.abs(zTop - zBottom));
-    const railDir = zTop < zBottom ? angle : -angle;
+    const len = Math.hypot(zTop - zBot, yTop - yBot);
+    const ang = Math.atan2(yTop - yBot, Math.abs(zTop - zBot)) * (zTop < zBot ? 1 : -1);
     for (const s of [-1, 1]) {
       const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, len), matMaroon);
-      rail.position.set(xCenter + s * (width / 2 - 0.08), (yBottom + yTop) / 2 + 0.9, (zBottom + zTop) / 2);
-      rail.rotation.x = railDir;
-      scene.add(rail);
+      rail.position.set(cx + s * (width / 2 - 0.1), (yBot + yTop) / 2 + 0.9, (zBot + zTop) / 2);
+      rail.rotation.x = ang; scene.add(rail);
     }
-    ramps.push({
-      minX: xCenter - width / 2, maxX: xCenter + width / 2,
-      minZ: Math.min(zBottom, zTop), maxZ: Math.max(zBottom, zTop),
-      zStart: zBottom, zEnd: zTop, yStart: yBottom, yEnd: yTop
-    });
+    ramps.push({ minX: cx - width / 2, maxX: cx + width / 2, minZ: Math.min(zBot, zTop), maxZ: Math.max(zBot, zTop), zStart: zBot, zEnd: zTop, yStart: yBot, yEnd: yTop });
   }
-
   function getSupportY(x, z, curY) {
     let best = 0;
     for (const f of floorZones) {
-      if (x >= f.minX && x <= f.maxX && z >= f.minZ && z <= f.maxZ) {
-        if (f.y <= curY + 0.85 && f.y > best) best = f.y;
-      }
+      if (x >= f.minX && x <= f.maxX && z >= f.minZ && z <= f.maxZ && f.y <= curY + 0.9 && f.y > best) best = f.y;
     }
     for (const r of ramps) {
       if (x >= r.minX && x <= r.maxX && z >= r.minZ && z <= r.maxZ) {
         const dz = (r.zEnd - r.zStart) || 0.001;
         const t = Math.max(0, Math.min(1, (z - r.zStart) / dz));
         const ry = r.yStart + t * (r.yEnd - r.yStart);
-        if (ry <= curY + 1.05 && ry > best) best = ry;
+        if (ry <= curY + 1.1 && ry > best) best = ry;
       }
     }
     return best;
   }
 
-  // ==================== OUTER GROUND, WALLS, MAIN GATE & INNER SMALL GATE ====================
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(130, 130), matGround);
-  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  // ==================== GROUND, WALLS, MAIN GATE & INNER GATE ====================
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(180, 180), matGround);
+  ground.rotation.x = -Math.PI / 2; scene.add(ground);
 
-  // Outer compound walls
-  addWall(78, 3.4, 0.8, 0, 1.7, -30, matCream);
-  addWall(0.8, 3.4, 74, -39, 1.7, 6, matCream);
-  addWall(0.8, 3.4, 74, 39, 1.7, 6, matCream);
-  addWall(32, 3.4, 0.8, -23, 1.7, 42, matCream);
-  addWall(32, 3.4, 0.8, 23, 1.7, 42, matCream);
+  // Outer compound walls (covers Main Gate + School + Attached Hostel)
+  addWall(92, 3.4, 0.8, 0, 1.7, -58, matCream);
+  addWall(0.8, 3.4, 110, -46, 1.7, -3, matCream);
+  addWall(0.8, 3.4, 110, 46, 1.7, -3, matCream);
+  addWall(38, 3.4, 0.8, -27, 1.7, 52, matCream);
+  addWall(38, 3.4, 0.8, 27, 1.7, 52, matCream);
 
-  // Iconic Tricolor MAIN GATE (Z = 42)
-  addWall(2.2, 8.2, 2.2, -6.2, 4.1, 42, matSaffron);
-  addWall(2.2, 8.2, 2.2, 6.2, 4.1, 42, matSaffron);
-  addWall(14.6, 1.8, 2.2, 0, 7.6, 42, matSaffron, false);
-  addWall(2.3, 1.1, 2.3, -6.2, 6.2, 42, matTeal, false);
-  addWall(2.3, 1.1, 2.3, 6.2, 6.2, 42, matTeal, false);
-  addSign('राजकीय क्वीन्स इण्टर कॉलेज वाराणसी', 'PM SHREE GOVT. QUEENS INTER COLLEGE', 0, 7.6, 43.15, 0, 10.6, 1.4, '#e0f2fe', '#1e3a8a', '#0284c7', 27);
-  addSign('राजकीय क्वीन्स इण्टर कॉलेज वाराणसी', 'सत्यमेव जयते', 0, 7.6, 40.85, Math.PI, 10.6, 1.4, '#e0f2fe', '#1e3a8a', '#0284c7', 27);
-  function addTricolorLeaf(x, z, rotY) {
-    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY;
-    const p1 = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.3, 0.16), matSaffron); p1.position.set(2.25, 3.6, 0);
-    const p2 = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.3, 0.16), matWhite);   p2.position.set(2.25, 2.3, 0);
-    const p3 = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.4, 0.16), matGreen);   p3.position.set(2.25, 0.95, 0);
-    g.add(p1, p2, p3); scene.add(g);
-  }
-  addTricolorLeaf(-5.0, 42, -Math.PI * 0.62);
-  addTricolorLeaf(5.0, 42, -Math.PI * 0.38);
+  // Iconic Tricolor Main Gate (Z = 52)
+  addWall(2.4, 8.6, 2.4, -7.2, 4.3, 52, matSaffron);
+  addWall(2.4, 8.6, 2.4, 7.2, 4.3, 52, matSaffron);
+  addWall(16.8, 1.8, 2.4, 0, 8.0, 52, matSaffron, false);
+  addWall(2.5, 1.1, 2.5, -7.2, 6.4, 52, matTeal, false);
+  addWall(2.5, 1.1, 2.5, 7.2, 6.4, 52, matTeal, false);
+  addSign('राजकीय क्वीन्स इण्टर कॉलेज वाराणसी', 'PM SHREE GOVT. QUEENS INTER COLLEGE', 0, 8.0, 53.3, 0, 12.2, 1.45, '#e0f2fe', '#1e3a8a', '#0284c7', 26);
+  addSign('राजकीय क्वीन्स इण्टर कॉलेज वाराणसी', 'सत्यमेव जयते', 0, 8.0, 50.7, Math.PI, 12.2, 1.45, '#e0f2fe', '#1e3a8a', '#0284c7', 26);
+  const leaf = (x, r) => {
+    const g = new THREE.Group(); g.position.set(x, 0, 52); g.rotation.y = r;
+    const a = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.4, 0.16), matSaffron); a.position.set(2.6, 3.8, 0);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.4, 0.16), matWhite);   b.position.set(2.6, 2.4, 0);
+    const c = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.5, 0.16), matGreen);   c.position.set(2.6, 0.95, 0);
+    g.add(a, b, c); scene.add(g);
+  };
+  leaf(-5.8, -Math.PI * 0.62); leaf(5.8, -Math.PI * 0.38);
 
-  // SMALL INNER GATE (छोटा गेट) inside compound at Z = 26
-  addWall(34.5, 2.2, 0.6, -21.5, 1.1, 26, matMaroon);
-  addWall(34.5, 2.2, 0.6, 21.5, 1.1, 26, matMaroon);
-  addWall(1.0, 3.8, 1.0, -4.0, 1.9, 26, matCream);
-  addWall(1.0, 3.8, 1.0, 4.0, 1.9, 26, matCream);
-  addWall(9.0, 0.65, 0.9, 0, 3.9, 26, matSaffron, false);
-  addSign('छोटा प्रवेश द्वार', 'Inner Campus Gate', 0, 3.9, 26.5, 0, 6.0, 0.85, '#fef3c7', '#7f1d1d', '#b45309', 28);
-  // Open small iron gate doors
-  const sgL = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.0, 0.1), matDark); sgL.position.set(-3.4, 1.1, 24.7); sgL.rotation.y = Math.PI * 0.35; scene.add(sgL);
-  const sgR = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.0, 0.1), matDark); sgR.position.set(3.4, 1.1, 24.7); sgR.rotation.y = -Math.PI * 0.35; scene.add(sgR);
+  // Small Inner Gate (छोटा गेट) at Z = 32
+  addWall(40, 2.3, 0.6, -26, 1.15, 32, matMaroon);
+  addWall(40, 2.3, 0.6, 26, 1.15, 32, matMaroon);
+  addWall(1.0, 3.8, 1.0, -4.5, 1.9, 32, matCream);
+  addWall(1.0, 3.8, 1.0, 4.5, 1.9, 32, matCream);
+  addWall(10.0, 0.65, 0.9, 0, 3.9, 32, matSaffron, false);
+  addSign('छोटा प्रवेश द्वार', 'Inner Campus Gate', 0, 3.9, 32.5, 0, 6.2, 0.85, '#fef3c7', '#7f1d1d', '#b45309', 26);
 
-  // ==================== CYCLE STAND (साइकिल स्टैंड) right side between Main Gate & Inner Gate ====================
-  addFloorSlab(17, 9, 23, 0.08, 33.5, matSlab, 0.16);
-  // Steel poles + shed roof
-  for (const px of [15.5, 23, 30.5]) {
-    for (const pz of [29.8, 37.2]) {
-      addWall(0.24, 3.4, 0.24, px, 1.7, pz, matMetal, false);
-    }
-  }
-  const shedRoof = new THREE.Mesh(new THREE.BoxGeometry(17.5, 0.2, 9.6), new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.55 }));
-  shedRoof.position.set(23, 3.55, 33.5); shedRoof.rotation.x = 0.08; scene.add(shedRoof);
-  addSign('साइकिल स्टैंड', 'Cycle Parking Stand', 23, 3.8, 38.4, 0, 6.4, 1.0, '#e0f2fe', '#0c4a6e', '#0284c7', 30);
+  // ==================== CYCLE STAND, BIKE & SCOOTY STAND, TEACHER CARS ====================
+  // Cycle Stand (Right: X=12..34, Z=36..47)
+  addSlab(22, 11, 23, 0.08, 41.5);
+  const cRoof = new THREE.Mesh(new THREE.BoxGeometry(22.5, 0.2, 11.4), new THREE.MeshStandardMaterial({ color: 0x0369a1 }));
+  cRoof.position.set(23, 3.5, 41.5); scene.add(cRoof);
+  for (const px of [13, 23, 33]) { addWall(0.24, 3.4, 0.24, px, 1.7, 36.5, matMetal, false); addWall(0.24, 3.4, 0.24, px, 1.7, 46.5, matMetal, false); }
+  addSign('साइकिल स्टैंड', 'Student Cycle Parking', 23, 3.7, 47.3, 0, 7.2, 0.95, '#e0f2fe', '#0c4a6e', '#0284c7', 28);
 
-  function addBicycle(x, z, color) {
+  function addCycle(x, z, col) {
     const g = new THREE.Group(); g.position.set(x, 0.1, z);
-    const wGeo = new THREE.TorusGeometry(0.36, 0.05, 6, 14);
-    const w1 = new THREE.Mesh(wGeo, matDark); w1.position.set(0, 0.38, -0.58); w1.rotation.y = Math.PI / 2;
-    const w2 = new THREE.Mesh(wGeo, matDark); w2.position.set(0, 0.38, 0.58); w2.rotation.y = Math.PI / 2;
-    const frameMat = new THREE.MeshStandardMaterial({ color, metalness: 0.4, roughness: 0.4 });
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, 1.15), frameMat); bar.position.set(0, 0.78, 0);
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.55, 0.07), frameMat); post.position.set(0, 0.72, 0.45);
-    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.06, 0.06), matMetal); handle.position.set(0, 1.02, 0.48);
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.28), matDark); seat.position.set(0, 0.96, -0.25);
-    g.add(w1, w2, bar, post, handle, seat);
-    scene.add(g);
+    const wg = new THREE.TorusGeometry(0.36, 0.05, 6, 12);
+    const w1 = new THREE.Mesh(wg, matDark); w1.position.set(0, 0.36, -0.56); w1.rotation.y = Math.PI / 2;
+    const w2 = new THREE.Mesh(wg, matDark); w2.position.set(0, 0.36, 0.56); w2.rotation.y = Math.PI / 2;
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.08, 1.12), new THREE.MeshStandardMaterial({ color: col })); bar.position.set(0, 0.76, 0);
+    const hnd = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.06, 0.06), matMetal); hnd.position.set(0, 1.0, 0.45);
+    g.add(w1, w2, bar, hnd); scene.add(g); return g;
   }
-  const bikeColors = [0xef4444, 0x3b82f6, 0x10b981, 0x111827, 0xf59e0b, 0x8b5cf6];
-  for (let i = 0; i < 6; i++) {
-    addBicycle(16.8 + i * 2.4, 31.6, bikeColors[i % bikeColors.length]);
-    addBicycle(16.8 + i * 2.4, 35.4, bikeColors[(i + 2) % bikeColors.length]);
-  }
+  const cols = [0xef4444, 0x3b82f6, 0x10b981, 0x111827, 0xf59e0b];
+  for (let i = 0; i < 8; i++) { addCycle(14 + i * 2.5, 39, cols[i % 5]); addCycle(14 + i * 2.5, 44, cols[(i + 2) % 5]); }
 
-  // ==================== COURTYARD: FLAGPOLE, TREES, PLAYGROUND, CANTEEN ====================
-  // Circular Flagpole Pedestal (from photo)
-  const fb1 = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.5, 0.25, 22), matGreen); fb1.position.set(0, 0.13, 2); scene.add(fb1);
-  const fb2 = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.1, 0.25, 22), matWhite); fb2.position.set(0, 0.38, 2); scene.add(fb2);
-  const fb3 = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 0.25, 22), matSaffron); fb3.position.set(0, 0.63, 2); scene.add(fb3);
-  const fPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 7.2, 10), matWhite); fPole.position.set(0, 4.2, 2); scene.add(fPole);
-  const flagGroup = new THREE.Group(); flagGroup.position.set(0.05, 7.1, 2);
+  // Bike & Scooty Stand (Left: X=-34..-12, Z=36..47)
+  addSlab(22, 11, -23, 0.08, 41.5);
+  const bRoof = new THREE.Mesh(new THREE.BoxGeometry(22.5, 0.2, 11.4), new THREE.MeshStandardMaterial({ color: 0x7c2d12 }));
+  bRoof.position.set(-23, 3.5, 41.5); scene.add(bRoof);
+  for (const px of [-33, -23, -13]) { addWall(0.24, 3.4, 0.24, px, 1.7, 36.5, matMetal, false); addWall(0.24, 3.4, 0.24, px, 1.7, 46.5, matMetal, false); }
+  addSign('बाइक एवं स्कूटी स्टैंड', 'Bikes & Scooters Parking', -23, 3.7, 47.3, 0, 7.6, 0.95, '#fef3c7', '#7c2d12', '#ea580c', 26);
+
+  function addScooter(x, z, col) {
+    const g = new THREE.Group(); g.position.set(x, 0.1, z);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 1.6), new THREE.MeshStandardMaterial({ color: col })); body.position.set(0, 0.52, 0);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.14, 0.85), matDark); seat.position.set(0, 0.9, -0.18);
+    const fnt = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.8, 0.22), new THREE.MeshStandardMaterial({ color: col })); fnt.position.set(0, 0.78, 0.62);
+    g.add(body, seat, fnt); scene.add(g);
+  }
+  for (let i = 0; i < 6; i++) addScooter(-31 + i * 3.1, 41.5, [0xf8fafc, 0x0284c7, 0xdc2626, 0x1f2937][i % 4]);
+
+  // Teacher Cars (parked + 1 moving arriving!)
+  function createCar(col, x, z) {
+    const g = new THREE.Group(); g.position.set(x, 0, z);
+    const bm = new THREE.MeshStandardMaterial({ color: col, metalness: 0.35, roughness: 0.4 });
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.75, 4.3), bm); base.position.set(0, 0.65, 0);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.65, 2.2), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.2 })); top.position.set(0, 1.32, -0.2);
+    for (const wx of [-1.05, 1.05]) for (const wz of [-1.35, 1.35]) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 12), matDark);
+      w.rotation.z = Math.PI / 2; w.position.set(wx, 0.36, wz); g.add(w);
+    }
+    g.add(base, top); scene.add(g); return g;
+  }
+  createCar(0xffffff, -39, 25);
+  createCar(0x334155, -39, 18);
+  const movingTeacherCar = createCar(0x991b1b, 0, 58);
+  const cyclingStudent = addCycle(-3, 48, 0x2563eb);
+
+  // ==================== WASHROOM, WATER COOLER, CANTEEN (MDM), TREES ====================
+  // Washroom (Left Courtyard)
+  addWall(7.5, 3.6, 5.5, -37, 1.8, 6, matWallIn);
+  addWall(8.0, 0.35, 6.0, -37, 3.7, 6, matTeal, false);
+  addSign('शौचालय (Washroom)', 'Boys & Staff Toilets', -37, 3.9, 8.9, 0, 5.8, 0.85, '#e0f2fe', '#0f172a', '#0284c7', 26);
+
+  // Water Cooler Station (Left side near building)
+  addWall(3.2, 1.6, 1.4, -37, 0.8, -2, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.5 }), true);
+  addSign('वाटर कूलर', 'Drinking Water', -37, 2.3, -1.2, 0, 3.6, 0.72, '#dbeafe', '#1e3a8a', '#2563eb', 28);
+
+  // Canteen + Free Mid-Day Meal (MDM) Counter (Right Courtyard)
+  addWall(8.5, 3.8, 6.0, 36.5, 1.9, 8, matWallIn);
+  addWall(9.2, 0.38, 6.6, 36.5, 4.0, 8, matMaroon, false);
+  addWall(5.8, 1.0, 0.8, 36.5, 0.5, 4.4, matWood);
+  addSign('कैंटीन / मध्याह्न भोजन', 'Free Lunch: Class 6th to 8th Only', 36.5, 4.3, 4.8, Math.PI, 6.8, 0.95, '#fef3c7', '#9a3412', '#ea580c', 25);
+
+  // Trees in circular brick planters
+  function addTree(x, z) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.85, 12), matMaroon); b.position.set(x, 0.42, z); scene.add(b);
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 3.0, 8), matWood); tr.position.set(x, 2.2, z); scene.add(tr);
+    const lf = new THREE.Mesh(new THREE.DodecahedronGeometry(1.9, 0), new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.85 })); lf.position.set(x, 4.5, z); scene.add(lf);
+  }
+  addTree(-18, 22); addTree(18, 22); addTree(-18, 10); addTree(18, 10); addTree(-34, -14); addTree(34, -14);
+
+  // Flagpole (Assembly Front)
+  const fb1 = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.5, 0.25, 20), matGreen); fb1.position.set(0, 0.13, -3.5); scene.add(fb1);
+  const fb2 = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.1, 0.25, 20), matWhite); fb2.position.set(0, 0.38, -3.5); scene.add(fb2);
+  const fb3 = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.75, 0.25, 20), matSaffron); fb3.position.set(0, 0.63, -3.5); scene.add(fb3);
+  const fPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 7.6, 10), matWhite); fPole.position.set(0, 4.4, -3.5); scene.add(fPole);
+  const flagGroup = new THREE.Group(); flagGroup.position.set(0.05, 7.5, -3.5);
   const fl1 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.35, 0.04), matSaffron); fl1.position.set(0.9, 0.35, 0);
   const fl2 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.35, 0.04), matWhite);   fl2.position.set(0.9, 0, 0);
   const fl3 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.35, 0.04), matGreen);   fl3.position.set(0.9, -0.35, 0);
   flagGroup.add(fl1, fl2, fl3); scene.add(flagGroup);
 
-  function addTree(x, z) {
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 0.85, 12), matMaroon); base.position.set(x, 0.42, z); scene.add(base);
-    wallColliders.push({ minX: x - 1.1, maxX: x + 1.1, minZ: z - 1.1, maxZ: z + 1.1, minY: 0, maxY: 1.0 });
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 2.8, 8), matWood); trunk.position.set(x, 2.1, z); scene.add(trunk);
-    const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(1.75, 0), new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.85 }));
-    leaves.position.set(x, 4.3, z); scene.add(leaves);
+  // ==================== 500+ ASSEMBLY STUDENTS (InstancedMesh for 60 FPS!) ====================
+  const STUDENT_COUNT = 504; // 28 cols × 18 rows = 504 students!
+  const stuBodyGeo = new THREE.BoxGeometry(0.38, 0.62, 0.22);
+  const stuHeadGeo = new THREE.BoxGeometry(0.28, 0.28, 0.28);
+  const stuLegGeo = new THREE.BoxGeometry(0.34, 0.56, 0.20);
+  const stuBodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+  const stuHeadMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+  const stuLegMat = new THREE.MeshStandardMaterial({ color: 0x1e40af });
+  const instBody = new THREE.InstancedMesh(stuBodyGeo, stuBodyMat, STUDENT_COUNT);
+  const instHead = new THREE.InstancedMesh(stuHeadGeo, stuHeadMat, STUDENT_COUNT);
+  const instLeg = new THREE.InstancedMesh(stuLegGeo, stuLegMat, STUDENT_COUNT);
+  scene.add(instBody, instHead, instLeg);
+
+  const skinTones = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xd9a066];
+  const shirtTones = [0xffffff, 0xf1f5f9, 0xe0f2fe, 0xfef9c3];
+  const dummy = new THREE.Object3D();
+  const cObj = new THREE.Color();
+
+  for (let i = 0; i < STUDENT_COUNT; i++) {
+    const col = i % 28;
+    const row = Math.floor(i / 28); // 0..17 (Class 6th front -> 12th back!)
+    const sx = (col - 13.5) * 1.15;
+    const sz = 1.5 + row * 1.05;
+    const heightScale = 0.80 + (row / 17) * 0.34 + (Math.sin(i * 3.1) * 0.04); // Varied height!
+
+    dummy.position.set(sx, 0.28 * heightScale, sz);
+    dummy.scale.set(1, heightScale, 1);
+    dummy.updateMatrix();
+    instLeg.setMatrixAt(i, dummy.matrix);
+
+    dummy.position.set(sx, 0.86 * heightScale, sz);
+    dummy.updateMatrix();
+    instBody.setMatrixAt(i, dummy.matrix);
+
+    dummy.position.set(sx, 1.32 * heightScale, sz);
+    dummy.updateMatrix();
+    instHead.setMatrixAt(i, dummy.matrix);
+
+    cObj.setHex(skinTones[i % skinTones.length]);
+    instHead.setColorAt(i, cObj);
+    cObj.setHex(shirtTones[(i * 7) % shirtTones.length]);
+    instBody.setColorAt(i, cObj);
   }
-  addTree(-9.5, 4); addTree(9.5, 4); addTree(-9.5, -5); addTree(9.5, -5);
+  instBody.instanceMatrix.needsUpdate = instHead.instanceMatrix.needsUpdate = instLeg.instanceMatrix.needsUpdate = true;
 
-  // Playground (Left Side inside inner gate)
-  const pgLawn = new THREE.Mesh(new THREE.PlaneGeometry(14, 22), matGrass);
-  pgLawn.rotation.x = -Math.PI / 2; pgLawn.position.set(-30.5, 0.03, 12); scene.add(pgLawn);
-  const pitch = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 10), new THREE.MeshStandardMaterial({ color: 0xd6b588 }));
-  pitch.rotation.x = -Math.PI / 2; pitch.position.set(-30.5, 0.05, 12); scene.add(pitch);
-  addSign('खेल का मैदान', 'Playground', -24.5, 2.4, 22.5, Math.PI / 2, 4.0, 0.85, '#dcfce7', '#14532d', '#16a34a', 30);
+  // ==================== 3-FLOOR MAIN BUILDING (GROUND = OFFICES/HALL ONLY, 1ST & 2ND = BIG 100-SEAT ROOMS, INDOOR STAIRS) ====================
+  const FLOOR_Y = [0.8, 5.2, 9.6];
+  const FH = 4.4;
 
-  // Canteen (Right Side)
-  addWall(7.5, 3.8, 5.2, 31.5, 1.9, 14, matWallIn);
-  addWall(8.2, 0.4, 6.0, 31.5, 4.0, 14, matMaroon, false);
-  addWall(5.2, 1.0, 0.8, 31.5, 0.5, 10.6, matWood);
-  addSign('कैंटीन (Canteen)', 'Samosa • Chai • Recharge', 31.5, 4.4, 10.8, Math.PI, 5.8, 0.95, '#fef3c7', '#9a3412', '#ea580c', 28);
-
-  // ==================== 3-FLOOR U-SHAPED BUILDING WITH OPEN VERANDAH & 30 WALKABLE ROOMS ====================
-  const FLOOR_Y = [0.8, 5.0, 9.2];
-  const ROOM_H = 4.2;
-
-  const ROOM_DEFS = [
-    // Floor 0 — Ground Floor (10 rooms: 4 center + 3 left + 3 right)
-    { f: 0, wing: 'C', idx: 0, name: 'स्वामी विवेकानन्द सभागार', sub: 'Assembly Hall', q: 'Swami Vivekananda ji ne 1893 mein kahan bhashan diya?', opts: ['Chicago', 'London', 'Delhi', 'Paris'], ans: 0 },
-    { f: 0, wing: 'C', idx: 1, name: 'प्रधानाचार्य कक्ष', sub: 'Principal Office (Inside)', q: 'Hamara college Varanasi ke kis area mein sthit hai?', opts: ['Lahurabir (लहुराबीर)', 'Sigra', 'Sarnath', 'BHU'], ans: 0, principal: true },
-    { f: 0, wing: 'C', idx: 2, name: 'स्टाफ रूम (Staff)', sub: 'Teachers Lounge', q: 'Teachers ko respect dene se kya badhta hai?', opts: ['Gyaan & Discipline', 'Neend', 'Noise', 'None'], ans: 0 },
-    { f: 0, wing: 'C', idx: 3, name: 'पुस्तकालय (Library)', sub: 'Books & Reading', q: 'Varanasi kis nadi ke kinare basa hai?', opts: ['Ganga', 'Yamuna', 'Narmada', 'Kaveri'], ans: 0 },
-    { f: 0, wing: 'L', idx: 0, name: 'कक्षा 6 (Class 6)', sub: 'Room 101', q: '12 × 8 kitna hota hai?', opts: ['96', '86', '104', '72'], ans: 0 },
-    { f: 0, wing: 'L', idx: 1, name: 'कक्षा 7 (Class 7)', sub: 'Room 102', q: 'Paani ka rasayanik sootra kya hai?', opts: ['H₂O', 'CO₂', 'NaCl', 'O₂'], ans: 0 },
-    { f: 0, wing: 'L', idx: 2, name: 'कक्षा 8 (Class 8)', sub: 'Room 103', q: 'Bharat ka rashtriya pakshi kaun hai?', opts: ['Mor (Peacock)', 'Kabootar', 'Tota', 'Baaz'], ans: 0 },
-    { f: 0, wing: 'R', idx: 0, name: 'कक्षा 9A (Class 9)', sub: 'Room 104', q: 'Speed = Distance / ?', opts: ['Time', 'Mass', 'Force', 'Area'], ans: 0 },
-    { f: 0, wing: 'R', idx: 1, name: 'कक्षा 9B (Class 9)', sub: 'Room 105', q: 'Cell ka powerhouse kise kehte hain?', opts: ['Mitochondria', 'Nucleus', 'Ribosome', 'Wall'], ans: 0 },
-    { f: 0, wing: 'R', idx: 2, name: 'कार्यालय (Office)', sub: 'Admin & Fees', q: 'UP Board ka headquarter kahan hai?', opts: ['Prayagraj', 'Kanpur', 'Agra', 'Noida'], ans: 0 },
-
-    // Floor 1 — First Floor (10 rooms)
-    { f: 1, wing: 'C', idx: 0, name: 'कक्षा 10A (Highschool)', sub: 'Room 201', q: 'sin 30° ka maan kitna hota hai?', opts: ['1/2', '1', '√3/2', '0'], ans: 0 },
-    { f: 1, wing: 'C', idx: 1, name: 'कक्षा 10B (Highschool)', sub: 'Room 202', q: 'Ohm Law kya hai?', opts: ['V = I × R', 'F = ma', 'E = mc²', 'P = mgh'], ans: 0 },
-    { f: 1, wing: 'C', idx: 2, name: 'कक्षा 11A (PCM)', sub: 'Physics • Maths', q: 'Newton ka 2nd Law kya hota hai?', opts: ['F = m × a', 'F = m / a', 'P = V × I', 'v = u - gt'], ans: 0 },
-    { f: 1, wing: 'C', idx: 3, name: 'कक्षा 11B (PCB)', sub: 'Biology • Chem', q: 'Human heart mein kitne chambers hote hain?', opts: ['4', '2', '3', '6'], ans: 0 },
-    { f: 1, wing: 'L', idx: 0, name: 'कक्षा 11C (Arts)', sub: 'History • Civics', q: 'Bharat ka samvidhan kab lagu hua?', opts: ['26 Jan 1950', '15 Aug 1947', '2 Oct 1948', '1 Jan 1952'], ans: 0 },
-    { f: 1, wing: 'L', idx: 1, name: 'कक्षा 12A (PCM)', sub: 'Room 206', q: 'd/dx (x²) kya hota hai?', opts: ['2x', 'x', 'x²', '2'], ans: 0 },
-    { f: 1, wing: 'L', idx: 2, name: 'कक्षा 12B (PCB)', sub: 'Room 207', q: 'DNA ka full form kya hai?', opts: ['Deoxyribonucleic Acid', 'Dual Acid', 'Digital Acid', 'None'], ans: 0 },
-    { f: 1, wing: 'R', idx: 0, name: 'भौतिक विज्ञान लैब', sub: 'Physics Lab', q: 'SI unit of Force kya hai?', opts: ['Newton', 'Joule', 'Watt', 'Volt'], ans: 0 },
-    { f: 1, wing: 'R', idx: 1, name: 'रसायन विज्ञान लैब', sub: 'Chemistry Lab', q: 'Pure water ka pH kitna hota hai?', opts: ['7', '1', '14', '5'], ans: 0 },
-    { f: 1, wing: 'R', idx: 2, name: 'जीव विज्ञान लैब', sub: 'Biology Lab', q: 'Photosynthesis ke liye kaunsi gas chahiye?', opts: ['CO₂', 'O₂', 'N₂', 'He'], ans: 0 },
-
-    // Floor 2 — Second Floor (10 rooms)
-    { f: 2, wing: 'C', idx: 0, name: 'कम्प्यूटर लैब', sub: 'Computer Lab', q: 'CPU ka full form kya hai?', opts: ['Central Processing Unit', 'Control Unit', 'Code Unit', 'None'], ans: 0 },
-    { f: 2, wing: 'C', idx: 1, name: 'रोबोटिक्स लैब', sub: 'Robotics & ATL', q: 'PM SHREE schools mein kaunsi lab hoti hai?', opts: ['Atal Tinkering Lab', 'Old Shed', 'None', 'Garage'], ans: 0 },
-    { f: 2, wing: 'C', idx: 2, name: 'स्मार्ट क्लास 1', sub: 'Digital Board', q: 'HTML ka use kisliye hota hai?', opts: ['Webpages banane mein', 'Painting', 'Cooking', 'Driving'], ans: 0 },
-    { f: 2, wing: 'C', idx: 3, name: 'स्मार्ट क्लास 2', sub: 'Projector Room', q: '3D web games kis library se bante hain?', opts: ['Three.js', 'Excel', 'Notepad', 'Paint'], ans: 0 },
-    { f: 2, wing: 'L', idx: 0, name: 'परीक्षा कक्ष (Exam)', sub: 'Room 305', q: 'Exam mein kya zaroori hai?', opts: ['Time Management', 'Panic', 'Noise', 'Guessing'], ans: 0 },
-    { f: 2, wing: 'L', idx: 1, name: 'NCC कक्ष', sub: 'Unity & Discipline', q: 'NCC ka motto kya hai?', opts: ['Unity and Discipline', 'Work Only', 'Play Only', 'None'], ans: 0 },
-    { f: 2, wing: 'L', idx: 2, name: 'खेल कक्ष (Sports)', sub: 'Cricket • Football', q: 'Cricket team mein kitne players hote hain?', opts: ['11', '9', '7', '15'], ans: 0 },
-    { f: 2, wing: 'R', idx: 0, name: 'संगीत कक्ष (Music)', sub: 'Tabla • Harmonium', q: 'Bharat ka rashtriya gaan kisne likha?', opts: ['Rabindranath Tagore', 'Premchand', 'Kalidas', 'Tulsidas'], ans: 0 },
-    { f: 2, wing: 'R', idx: 1, name: 'संस्कृत कक्ष', sub: 'Varanasi Heritage', q: 'Vidya dadati ____?', opts: ['Vinayam', 'Dhanam', 'Krodham', 'None'], ans: 0 },
-    { f: 2, wing: 'R', idx: 2, name: 'हिन्दी साहित्य कक्ष', sub: 'Room 310', q: 'Banaras ke prasiddh lekhak kaun the?', opts: ['Munshi Premchand', 'Shakespeare', 'Milton', 'Keats'], ans: 0 }
-  ];
-
-  // Shared human character builder
-  function createChar(opts) {
-    const g = new THREE.Group();
-    const skin = new THREE.MeshStandardMaterial({ color: opts.skin || 0xd69e72, roughness: 0.7 });
-    const shirt = new THREE.MeshStandardMaterial({ color: opts.shirt, roughness: 0.75 });
-    const pants = new THREE.MeshStandardMaterial({ color: opts.pants, roughness: 0.8 });
-    const hair = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85 });
-
-    const legL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), pants); legL.position.set(-0.14, 0.38, 0);
-    const legR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), pants); legR.position.set(0.14, 0.38, 0);
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.76, 0.30), shirt); torso.position.set(0, 1.14, 0);
-    if (opts.tie) {
-      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.48, 0.04), new THREE.MeshStandardMaterial({ color: opts.tie }));
-      tie.position.set(0, 1.22, 0.17); g.add(tie);
+  // Shared helpers for classroom ceiling fittings: 6 Fans + 4 LED Lights + CCTV Camera + PA Speaker!
+  function addRoomFittings(cx, cz, y, roomW, roomD) {
+    // 6 Rotating Ceiling Fans (3×2 grid)
+    for (const fx of [-roomW * 0.3, 0, roomW * 0.3]) {
+      for (const fz of [-roomD * 0.22, roomD * 0.22]) {
+        const fg = new THREE.Group(); fg.position.set(cx + fx, y + FH - 0.4, cz + fz);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.14, 8), matDark);
+        const b1 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.04, 0.16), matWhite);
+        const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 1.6), matWhite);
+        fg.add(hub, b1, b2); scene.add(fg); fans.push(fg);
+      }
     }
-    if (opts.bag) {
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.56, 0.20), new THREE.MeshStandardMaterial({ color: 0x1e3a8a }));
-      bag.position.set(0, 1.20, -0.24); g.add(bag);
+    // 4 Bright LED Tube Lights
+    for (const lx of [-roomW * 0.28, roomW * 0.28]) {
+      for (const lz of [-roomD * 0.35, roomD * 0.35]) {
+        const led = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.08, 0.14), matLED);
+        led.position.set(cx + lx, y + FH - 0.18, cz + lz); scene.add(led);
+      }
     }
-    const armL = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.66, 0.17), shirt); armL.position.set(-0.39, 1.14, 0);
-    const armR = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.66, 0.17), shirt); armR.position.set(0.39, 1.14, 0);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), skin); head.position.set(0, 1.78, 0);
-    const hTop = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.16, 0.45), hair); hTop.position.set(0, 1.98, -0.02);
-    g.add(legL, legR, torso, armL, armR, head, hTop);
-    g.userData = { legL, legR, armL, armR };
-    scene.add(g);
-    return g;
+    // CCTV Camera with blinking red dot
+    const cam = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.18, 0.45), matWhite);
+    cam.position.set(cx + roomW / 2 - 0.5, y + FH - 0.5, cz - roomD / 2 + 0.5); scene.add(cam);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), matRedDot);
+    dot.position.set(cx + roomW / 2 - 0.5, y + FH - 0.5, cz - roomD / 2 + 0.78); scene.add(dot); cctvDots.push(dot);
+    // PA Announcement Speaker Horn
+    const spk = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.42, 8), matMetal);
+    spk.rotation.x = Math.PI / 2;
+    spk.position.set(cx - roomW / 2 + 0.5, y + FH - 0.55, cz - roomD / 2 + 0.5); scene.add(spk);
   }
 
-  const interactables = [];
-  const studiedRooms = new Set();
+  // 100-Seat Bench InstancedMesh inside each Big Classroom (10 cols × 5 double-benches = 100 seats!)
+  function add100Seats(cx, cz, y) {
+    const bGeo = new THREE.BoxGeometry(1.3, 0.65, 0.55);
+    const inst = new THREE.InstancedMesh(bGeo, matWood, 50);
+    for (let i = 0; i < 50; i++) {
+      const col = i % 10;
+      const row = Math.floor(i / 10);
+      dummy.position.set(cx - 6.8 + col * 1.5, y + 0.33, cz - 1.2 + row * 1.55);
+      dummy.scale.set(1, 1, 1); dummy.updateMatrix();
+      inst.setMatrixAt(i, dummy.matrix);
+    }
+    inst.instanceMatrix.needsUpdate = true;
+    scene.add(inst);
+  }
 
-  // Build 3 Floors of Open Verandahs + 30 Real Interior Rooms
   for (let f = 0; f < 3; f++) {
-    const y = FLOOR_Y[f];
-    const yc = y + ROOM_H / 2;
+    const y = FLOOR_Y[f], yc = y + FH / 2;
+    // Open Verandah Slab (X: -24..24, Z: -16..-11.5)
+    addSlab(48, 4.8, 0, y, -13.8);
+    // Back Building Slab (Rooms: X: -24..24, Z: -29..-16)
+    addSlab(48, 13.0, 0, y, -22.5, matFloorIn);
+    // Outer back & side walls
+    addWall(48, FH, 0.4, 0, yc, -29.0, matCream, true);
+    addWall(0.4, FH, 17.6, -24.0, yc, -20.2, matCream, true);
+    addWall(0.4, FH, 17.6, 24.0, yc, -20.2, matCream, true);
 
-    // Verandah Floor Slabs (Open walkable corridors!)
-    addFloorSlab(28, 4.5, 0, y, -15.75);          // Center verandah
-    addFloorSlab(4.5, 24.0, -15.75, y, -1.5);     // Left verandah
-    addFloorSlab(4.5, 24.0, 15.75, y, -1.5);      // Right verandah
-
-    // Pillars & Maroon Balcony Railings (No fake black windows!)
-    for (let x = -14; x <= 14; x += 3.5) {
-      addWall(0.48, ROOM_H, 0.48, x, yc, -13.6, matCream, false);
-    }
-    if (f > 0) {
-      // Waist-high maroon verandah railings on 1st & 2nd floors
-      addWall(27.6, 1.05, 0.28, 0, y + 0.52, -13.6, matMaroon, true);
-      addWall(0.28, 1.05, 23.6, -13.6, y + 0.52, -1.5, matMaroon, true);
-      addWall(0.28, 1.05, 23.6, 13.6, y + 0.52, -1.5, matMaroon, true);
-    }
-    for (let z = -13.5; z <= 10.5; z += 4.0) {
-      addWall(0.48, ROOM_H, 0.48, -13.6, yc, z, matCream, false);
-      addWall(0.48, ROOM_H, 0.48, 13.6, yc, z, matCream, false);
-    }
-
-    // Fairy light strings for Night Mode along each floor edge
-    for (let x = -14; x <= 14; x += 2.8) {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.14, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-      b.position.set(x, y + ROOM_H - 0.15, -13.45); b.visible = false;
-      scene.add(b); fairyLights.push(b);
+    // Round Cylindrical Pillars + Maroon Balcony Railings (Verandah!)
+    const pilGeo = new THREE.CylinderGeometry(0.28, 0.32, FH, 12);
+    for (let x = -22; x <= 22; x += 4.4) {
+      const pil = new THREE.Mesh(pilGeo, matCream); pil.position.set(x, yc, -11.6); scene.add(pil);
+      if (x < 22 && !(f === 0 && x >= -4.5 && x < 4.4)) {
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.14, 0.18), matMaroon);
+        bar.position.set(x + 2.2, y + 1.05, -11.6); scene.add(bar);
+        for (let r = 1; r < 6; r++) {
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.85, 6), matMetal);
+          rod.position.set(x + r * 0.73, y + 0.6, -11.6); scene.add(rod);
+        }
+        if (f > 0) wallColliders.push({ minX: x, maxX: x + 4.4, minZ: -11.8, maxZ: -11.4, minY: y, maxY: y + 1.1 });
+      }
+      // Fairy Lights
+      const fl = new THREE.Mesh(new THREE.SphereGeometry(0.14, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+      fl.position.set(x, y + FH - 0.15, -11.45); fl.visible = false; scene.add(fl); fairyLights.push(fl);
     }
 
-    // Back solid outer walls of the 3 wings
-    addWall(52, ROOM_H, 0.4, 0, yc, -26.0, matCream, true);
-    addWall(0.4, ROOM_H, 36.5, -26.0, yc, -7.75, matCream, true);
-    addWall(0.4, ROOM_H, 36.5, 26.0, yc, -7.75, matCream, true);
+    // Room divider walls with wide OPEN doorways along Z = -16
+    for (const dx of [-22, -14, -4, 4, 14, 22]) {
+      addWall(2.4, FH, 0.3, dx, yc, -16.0, matCream, true);
+    }
+    // Center Hindi Signboard on building front
+    if (f === 0) {
+      addSign('राजकीय क्वीन्स इण्टर कालेज वाराणसी।', 'विद्या ददाति विनयम् • Ground: Offices & Hall', 0, 5.2, -11.2, 0, 14, 1.35, '#e0f2fe', '#1e3a8a', '#1d4ed8', 30);
+    }
   }
+  // Roof terrace slab
+  addSlab(48, 17.8, 0, 14.0, -20.2, matCream, 0.45);
 
-  // Roof terrace slab above 2nd floor
-  addFloorSlab(52, 12.8, 0, 13.4, -19.8, matCream, 0.4);
-  addFloorSlab(12.8, 24.4, -19.8, 13.4, -1.5, matCream, 0.4);
-  addFloorSlab(12.8, 24.4, 19.8, 13.4, -1.5, matCream, 0.4);
+  // Ground Floor: ONLY Principal Office (Center), Swami Vivekananda Hall (Left), Admin Office (Right) — NO CLASSES!
+  addWall(0.3, FH, 13.0, -6.5, 0.8 + FH / 2, -22.5, matWallIn, true);
+  addWall(0.3, FH, 13.0, 6.5, 0.8 + FH / 2, -22.5, matWallIn, true);
+  addSign('प्रधानाचार्य कक्ष', 'Principal Office (With PA Mic)', 0, 4.1, -15.7, 0, 5.4, 0.85, '#fee2e2', '#7f1d1d', '#991b1b', 26);
+  addSign('स्वामी विवेकानन्द सभागार', 'School Programs & Auditorium Hall', -14, 4.1, -15.7, 0, 6.2, 0.85, '#fef3c7', '#7c2d12', '#b45309', 24);
+  addSign('कार्यालय एवं स्टाफ रूम', 'Office Only — No Classes on Ground', 14, 4.1, -15.7, 0, 6.2, 0.85, '#dbeafe', '#1e3a8a', '#1d4ed8', 24);
+  addRoomFittings(0, -22.5, 0.8, 12, 12);
+  addRoomFittings(-14, -22.5, 0.8, 14, 12);
+  addRoomFittings(14, -22.5, 0.8, 14, 12);
+  // Principal desk inside Ground Center
+  addWall(3.0, 0.9, 1.3, 0, 1.25, -24.5, matWood, true);
 
-  // Iconic Center Hindi Signboard above Ground Floor Verandah
-  addSign('राजकीय क्वीन्स इण्टर कालेज वाराणसी।', 'विद्या ददाति विनयम् • 30 Rooms • 3 Floors', 0, 5.1, -13.3, 0, 12.6, 1.25, '#e0f2fe', '#1e3a8a', '#1d4ed8', 30);
+  // 1st Floor (Y=5.2): TWO BIG 100-SEAT CLASSROOMS (Class 6–8 Left, Class 9–10 Right)
+  addWall(0.3, FH, 13.0, 0, 5.2 + FH / 2, -22.5, matWallIn, true);
+  addSign('कक्षा 6–8 (100 Seats)', 'Free MDM Lunch Eligible', -11, 8.5, -15.7, 0, 6.2, 0.85, '#dcfce7', '#14532d', '#16a34a', 25);
+  addSign('कक्षा 9–10 (100 Seats)', 'Highschool Smart Classroom', 11, 8.5, -15.7, 0, 6.2, 0.85, '#dbeafe', '#1e3a8a', '#1d4ed8', 25);
+  add100Seats(-11, -22.2, 5.2); addRoomFittings(-11, -22.5, 5.2, 17, 12);
+  add100Seats(11, -22.2, 5.2);  addRoomFittings(11, -22.5, 5.2, 17, 12);
 
-  // Red Tower Accents (matching photo)
-  addWall(3.2, 13.6, 4.6, -15.6, 6.8, -15.6, matMaroon, false);
-  addWall(3.2, 13.6, 4.6, 15.6, 6.8, -15.6, matMaroon, false);
+  // 2nd Floor (Y=9.6): TWO BIG 100-SEAT CLASSROOMS (Class 11 PCM Left, Class 12 & Robotics Right)
+  addWall(0.3, FH, 13.0, 0, 9.6 + FH / 2, -22.5, matWallIn, true);
+  addSign('कक्षा 11 PCM (100 Seats)', 'Sit on Bench for Virtual Class!', -11, 12.9, -15.7, 0, 6.5, 0.85, '#fef3c7', '#7f1d1d', '#b45309', 24);
+  addSign('कक्षा 12 / रोबोटिक्स लैब', 'Atal Tinkering & Smart Lab', 11, 12.9, -15.7, 0, 6.5, 0.85, '#e9d5ff', '#581c87', '#7c3aed', 24);
+  add100Seats(-11, -22.2, 9.6); addRoomFittings(-11, -22.5, 9.6, 17, 12);
+  add100Seats(11, -22.2, 9.6);  addRoomFittings(11, -22.5, 9.6, 17, 12);
 
-  // Build EACH of the 30 WALKABLE ROOMS
-  const boardGeo = new THREE.BoxGeometry(3.4, 1.6, 0.12);
-  ROOM_DEFS.forEach((rd, rIdx) => {
-    const y = FLOOR_Y[rd.f];
-    const yc = y + ROOM_H / 2;
-    let cx = 0, cz = 0, doorRot = 0, tx = 0, tz = 0, bx = 0, bz = 0, bRot = 0;
+  // Blackboards inside 1st & 2nd floor classrooms
+  const addBoard = (x, y, z, t, l1, l2) => {
+    const bm = new THREE.Mesh(new THREE.BoxGeometry(5.5, 2.2, 0.14), new THREE.MeshStandardMaterial({ map: makeBoardTex(t, l1, l2) }));
+    bm.position.set(x, y + 2.2, z); scene.add(bm);
+  };
+  addBoard(-11, 5.2, -28.6, 'Class 6–8 Science & Maths', 'H2O = Water | Area = L × B', 'Sit & Press E for Teacher Voice');
+  addBoard(11, 5.2, -28.6, 'Class 9–10 Physics & Maths', 'V = I × R | sin²θ + cos²θ = 1', 'Sit & Press E for Teacher Voice');
+  addBoard(-11, 9.6, -28.6, 'Class 11 PCM (UP Board)', 'F = m × a | v = u + at', 'Sit & Press E for Teacher Voice');
+  addBoard(11, 9.6, -28.6, 'Class 12 / Robotics Lab', 'd/dx(xⁿ) = n·xⁿ⁻¹ | Arduino', 'Sit & Press E for Teacher Voice');
 
-    if (rd.wing === 'C') {
-      // 4 rooms along X: -14..-7, -7..0, 0..7, 7..14 ; Z: -26..-18
-      cx = -10.5 + rd.idx * 7.0; cz = -22.0;
-      addFloorSlab(7.0, 8.0, cx, y, cz, matFloorIn);
-      // Partition walls
-      addWall(0.28, ROOM_H, 8.0, cx - 3.5, yc, cz, matWallIn, true);
-      if (rd.idx === 3) addWall(0.28, ROOM_H, 8.0, cx + 3.5, yc, cz, matWallIn, true);
-      // Front wall WITH 2.8m OPEN DOORWAY in middle!
-      addWall(2.1, ROOM_H, 0.28, cx - 2.45, yc, -18.0, matCream, true);
-      addWall(2.1, ROOM_H, 0.28, cx + 2.45, yc, -18.0, matCream, true);
-      addWall(2.8, 1.0, 0.28, cx, y + 3.7, -18.0, matCream, false);
-      addSign(rd.name, rd.sub, cx, y + 3.55, -17.78, 0, 3.6, 0.72, rd.principal ? '#fee2e2' : '#dbeafe', '#1e3a8a', '#1d4ed8', 22);
-      bx = cx; bz = -25.6; bRot = 0;
-      tx = cx; tz = -24.2; doorRot = 0;
-    } else if (rd.wing === 'L') {
-      // 3 rooms along Z: -13.5..-5.5, -5.5..2.5, 2.5..10.5 ; X: -26..-18
-      cx = -22.0; cz = -9.5 + rd.idx * 8.0;
-      addFloorSlab(8.0, 8.0, cx, y, cz, matFloorIn);
-      addWall(8.0, ROOM_H, 0.28, cx, yc, cz - 4.0, matWallIn, true);
-      if (rd.idx === 2) addWall(8.0, ROOM_H, 0.28, cx, yc, cz + 4.0, matWallIn, true);
-      // Front wall facing +X with 2.8m OPEN DOORWAY
-      addWall(0.28, ROOM_H, 2.6, -18.0, yc, cz - 2.7, matCream, true);
-      addWall(0.28, ROOM_H, 2.6, -18.0, yc, cz + 2.7, matCream, true);
-      addWall(0.28, 1.0, 2.8, -18.0, y + 3.7, cz, matCream, false);
-      addSign(rd.name, rd.sub, -17.78, y + 3.55, cz, Math.PI / 2, 3.8, 0.72, '#fef3c7', '#7f1d1d', '#b45309', 22);
-      bx = -25.6; bz = cz; bRot = Math.PI / 2;
-      tx = -24.2; tz = cz; doorRot = Math.PI / 2;
-    } else {
-      // Right wing: X: 18..26
-      cx = 22.0; cz = -9.5 + rd.idx * 8.0;
-      addFloorSlab(8.0, 8.0, cx, y, cz, matFloorIn);
-      addWall(8.0, ROOM_H, 0.28, cx, yc, cz - 4.0, matWallIn, true);
-      if (rd.idx === 2) addWall(8.0, ROOM_H, 0.28, cx, yc, cz + 4.0, matWallIn, true);
-      // Front wall facing -X with 2.8m OPEN DOORWAY
-      addWall(0.28, ROOM_H, 2.6, 18.0, yc, cz - 2.7, matCream, true);
-      addWall(0.28, ROOM_H, 2.6, 18.0, yc, cz + 2.7, matCream, true);
-      addWall(0.28, 1.0, 2.8, 18.0, y + 3.7, cz, matCream, false);
-      addSign(rd.name, rd.sub, 17.78, y + 3.55, cz, -Math.PI / 2, 3.8, 0.72, '#dcfce7', '#14532d', '#16a34a', 22);
-      bx = 25.6; bz = cz; bRot = -Math.PI / 2;
-      tx = 24.2; tz = cz; doorRot = -Math.PI / 2;
-    }
-
-    // Interior Blackboard
-    const bMat = new THREE.MeshStandardMaterial({ map: makeBoardTex(rd.name, rd.sub, 'Study Quiz — Press E'), roughness: 0.7 });
-    const bm = new THREE.Mesh(boardGeo, bMat);
-    bm.position.set(bx, y + 2.1, bz); bm.rotation.y = bRot; scene.add(bm);
-
-    // Interior Desks (or Principal Desk!)
-    if (rd.principal) {
-      addWall(2.6, 0.85, 1.2, cx, y + 0.43, cz + 0.3, matWood, true);
-      addSign('प्रधानाचार्य महोदय', 'Principal Sir', cx, y + 1.0, cz + 0.92, 0, 2.2, 0.45, '#fee2e2', '#7f1d1d', '#991b1b', 22);
-    } else {
-      addWall(1.4, 0.65, 0.8, cx - 1.4, y + 0.32, cz + 1.1, matWood, false);
-      addWall(1.4, 0.65, 0.8, cx + 1.4, y + 0.32, cz + 1.1, matWood, false);
-    }
-
-    // Teacher NPC inside room (every room has a teacher!)
-    const tColors = [0xfde68a, 0xbfdbfe, 0xfecaca, 0xd9f99d, 0xe9d5ff];
-    const npc = createChar({
-      shirt: rd.principal ? 0xffffff : tColors[rIdx % tColors.length],
-      tie: rd.principal ? 0x991b1b : null,
-      pants: 0x1e293b
-    });
-    npc.position.set(tx, y, tz); npc.rotation.y = doorRot;
-
-    // Register room quiz interactable
-    interactables.push({
-      id: 'room_' + rIdx,
-      label: `${rd.name} — Study Quiz`,
-      x: cx, z: cz, y: y, r: 4.1,
-      action: () => openQuiz(rd, rIdx)
-    });
-  });
-
-  // Canteen interactable
-  interactables.push({
-    id: 'canteen',
-    label: 'कैंटीन — Samosa & Chai (Energy +45%)',
-    x: 31.5, z: 10.5, y: 0, r: 4.2,
-    action: () => {
-      energy = Math.min(100, energy + 45);
-      playBell(); updateHUD();
-      showModal('कैंटीन (Canteen)', 'Garma-garam samosa aur chai! Energy +45% recharge ho gayi.');
-    }
-  });
-
-  // ==================== REAL WALKABLE 3D STAIRCASES (सीढ़ियाँ) ====================
+  // ==================== INDOOR STAIRCASES (सीढ़ी अंदर!) ====================
   // Courtyard (0) -> Ground Verandah (0.8)
-  addStaircase(0, 8.0, -10.5, -13.5, 0, 0.8);
-  // Side entry steps from courtyard onto Ground Verandah
-  addFloorSlab(2.8, 3.4, -12.1, 0.4, -2.0, matSlab, 0.4);
-  addFloorSlab(2.8, 3.4, 12.1, 0.4, -2.0, matSlab, 0.4);
+  addStair(0, 8.2, -8.5, -11.5, 0, 0.8);
+  // INSIDE Left & Right corners of the building: Ground (0.8) -> 1st (5.2) -> 2nd (9.6)
+  addStair(-21.2, 3.6, -15.8, -26.5, 0.8, 5.2);
+  addStair(21.2, 3.6, -15.8, -26.5, 0.8, 5.2);
+  addSlab(4.8, 3.5, -21.2, 5.2, -27.2);
+  addSlab(4.8, 3.5, 21.2, 5.2, -27.2);
+  addStair(-21.2, 3.6, -26.5, -15.8, 5.2, 9.6);
+  addStair(21.2, 3.6, -26.5, -15.8, 5.2, 9.6);
 
-  // Left Wing Stair Tower (0 -> 5.0 -> 9.2)
-  addStaircase(-15.75, 3.8, 20.5, 10.5, 0, 5.0);
-  addFloorSlab(8.6, 2.8, -17.9, 5.0, 21.8); // Landing between Flight 1 & 2
-  addStaircase(-20.0, 3.6, 20.5, 10.5, 5.0, 9.2);
-  addFloorSlab(4.2, 3.2, -17.9, 9.2, 10.5); // Bridge into 2nd floor left verandah
-  addSign('सीढ़ी (1st / 2nd Floor)', 'Stairs Up', -15.75, 2.8, 21.2, 0, 3.6, 0.8, '#fef3c7', '#7f1d1d', '#b45309', 24);
+  // ==================== ATTACHED HOSTEL BUILDING (राजकीय क्वीन्स छात्रावास) ====================
+  addWall(24, 8.2, 11, 0, 4.1, -46, matCream, true);
+  addWall(24.6, 0.5, 11.6, 0, 8.3, -46, matMaroon, false);
+  for (let hx = -9; hx <= 9; hx += 4.5) {
+    addWall(1.8, 1.4, 0.25, hx, 2.2, -40.4, matDark, false);
+    addWall(1.8, 1.4, 0.25, hx, 5.8, -40.4, matDark, false);
+  }
+  addSign('राजकीय क्वीन्स छात्रावास (Hostel)', 'Attached Boys Hostel • 2 Floors', 0, 7.6, -40.2, 0, 9.8, 1.25, '#fef3c7', '#7f1d1d', '#b45309', 26);
+  // Connecting Walkway Bridge to School Back
+  addSlab(4.2, 12.0, 0, 0.1, -35.0, matSlab, 0.2);
 
-  // Right Wing Stair Tower (0 -> 5.0 -> 9.2)
-  addStaircase(15.75, 3.8, 20.5, 10.5, 0, 5.0);
-  addFloorSlab(8.6, 2.8, 17.9, 5.0, 21.8);
-  addStaircase(20.0, 3.6, 20.5, 10.5, 5.0, 9.2);
-  addFloorSlab(4.2, 3.2, 17.9, 9.2, 10.5);
-  addSign('सीढ़ी (1st / 2nd Floor)', 'Stairs Up', 15.75, 2.8, 21.2, 0, 3.6, 0.8, '#fef3c7', '#7f1d1d', '#b45309', 24);
+  // ==================== PLAYER CHARACTER (White Shirt, Blue Tie, Blue Jeans) ====================
+  function createChar(shirtC, tieC, pantC, bag = false) {
+    const g = new THREE.Group();
+    const sm = new THREE.MeshStandardMaterial({ color: shirtC }), pm = new THREE.MeshStandardMaterial({ color: pantC });
+    const sk = new THREE.MeshStandardMaterial({ color: 0xd69e72 });
+    const lL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), pm); lL.position.set(-0.14, 0.38, 0);
+    const lR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.22), pm); lR.position.set(0.14, 0.38, 0);
+    const tr = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.76, 0.30), sm); tr.position.set(0, 1.14, 0);
+    const aL = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.66, 0.17), sm); aL.position.set(-0.39, 1.14, 0);
+    const aR = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.66, 0.17), sm); aR.position.set(0.39, 1.14, 0);
+    const hd = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), sk); hd.position.set(0, 1.78, 0);
+    if (tieC) { const tie = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.48, 0.04), new THREE.MeshStandardMaterial({ color: tieC })); tie.position.set(0, 1.22, 0.17); g.add(tie); }
+    if (bag) { const bg = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.56, 0.20), new THREE.MeshStandardMaterial({ color: 0x1e3a8a })); bg.position.set(0, 1.20, -0.24); g.add(bg); }
+    g.add(lL, lR, tr, aL, aR, hd); g.userData = { legL: lL, legR: lR, armL: aL, armR: aR }; scene.add(g); return g;
+  }
+  const player = createChar(0xffffff, 0x1d4ed8, 0x1e40af, true);
+  player.position.set(0, 0, 44);
+  const principalNpc = createChar(0xe2e8f0, 0x991b1b, 0x1f2937);
+  principalNpc.position.set(0, 0.8, -26.2);
 
-  // Night Point Lights
-  const nL1 = new THREE.PointLight(0xffcf5c, 0, 35); nL1.position.set(0, 7, -12);
-  const nL2 = new THREE.PointLight(0xffb74d, 0, 30); nL2.position.set(-14, 7, 2);
-  const nL3 = new THREE.PointLight(0xffb74d, 0, 30); nL3.position.set(14, 7, 2);
-  scene.add(nL1, nL2, nL3);
+  // ==================== SCHEDULE, ANTHEM, VIRTUAL CLASS & INTERACTIONS ====================
+  const ANTHEM_LYRICS = `जन-गण-मन अधिनायक जय हे, भारत भाग्य विधाता।
+पंजाब-सिन्धु-गुजरात-मराठा, द्राविड़-उत्कल-बंग।
+विन्ध्य-हिमाचल-यमुना-गंगा, उच्छल-जलधि-तरंग।
+तव शुभ नामे जागे, तव शुभ आशिष मागे,
+गाहे तव जय गाथा।
+जन-गण-मंगलदायक जय हे, भारत भाग्य विधाता।
+जय हे, जय हे, जय हे, जय जय जय, जय हे॥`;
 
-  // ==================== PLAYER STUDENT (White Shirt, Blue Tie, Blue Jeans) ====================
-  const player = createChar({ shirt: 0xffffff, tie: 0x1d4ed8, pants: 0x1e40af, bag: true });
-  player.position.set(0, 0, 36);
-
-  // ==================== GAME STATE & UI ====================
-  let xp = 0, energy = 100, isNight = false, gameStarted = false;
-  let activeInteract = null, velY = 0, camYaw = 0, camPitch = 0.25;
-  const keys = {}, touchDir = { up: false, down: false, left: false, right: false };
-
-  const hud = document.getElementById('hud');
-  const startScreen = document.getElementById('start-screen');
-  const controlsLayer = document.getElementById('controls-layer');
-  const interactBanner = document.getElementById('interact-banner');
-  const modalBackdrop = document.getElementById('modal-backdrop');
-  const modalTitle = document.getElementById('modal-title');
-  const modalBody = document.getElementById('modal-body');
-  const modalOptions = document.getElementById('modal-options');
+  const panel = document.getElementById('panel');
+  const panelTitle = document.getElementById('panel-title');
+  const panelTimer = document.getElementById('panel-timer');
+  const panelBody = document.getElementById('panel-body');
+  const panelActions = document.getElementById('panel-actions');
   const toastEl = document.getElementById('toast');
 
-  let tTimer = null;
+  let xp = 0, minutes = 9 * 60, isNight = false, gameStarted = false;
+  let panelInt = null, tTimer = null, activeInteract = null;
+  let velY = 0, camYaw = 0, camPitch = 0.25;
+  const keys = {}, touchDir = { up: false, down: false, left: false, right: false };
+
   function showToast(msg) {
     toastEl.textContent = msg; toastEl.style.display = 'block';
-    clearTimeout(tTimer); tTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 2400);
+    clearTimeout(tTimer); tTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 3200);
+  }
+  function fmtClock(m) {
+    const h24 = Math.floor(m / 60) % 24, mm = m % 60;
+    const ap = h24 >= 12 ? 'PM' : 'AM', h12 = h24 % 12 || 12;
+    return `${String(h12).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`;
+  }
+  function fmtSec(s) {
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
   }
   function updateHUD() {
+    document.getElementById('clk-val').textContent = fmtClock(minutes);
     document.getElementById('xp-val').textContent = xp;
-    document.getElementById('en-val').textContent = Math.round(energy);
-    document.getElementById('rm-val').textContent = studiedRooms.size;
-    const fl = player.position.y > 7.5 ? '2nd Floor' : (player.position.y > 3.2 ? '1st Floor' : (player.position.y > 0.4 ? 'Ground Verandah' : 'Courtyard'));
-    document.getElementById('fl-val').textContent = fl;
+    document.getElementById('fl-val').textContent = player.position.y > 7.8 ? '2nd Floor' : (player.position.y > 3.5 ? '1st Floor' : (player.position.y > 0.4 ? 'Ground Floor' : 'Courtyard'));
+    const elapsed = minutes - 9 * 60;
+    const per = elapsed < 10 ? 'Assembly' : (elapsed === 120 ? 'Lunch (MDM)' : (elapsed >= 360 ? 'Holiday (छुट्टी)' : `Period ${Math.floor(elapsed / 30)}`));
+    document.getElementById('per-val').textContent = per;
   }
-  function showModal(title, body) {
-    modalTitle.textContent = title; modalBody.textContent = body; modalOptions.innerHTML = '';
-    modalBackdrop.style.display = 'flex';
-  }
-  document.getElementById('modal-close-btn').addEventListener('click', () => { modalBackdrop.style.display = 'none'; });
 
-  function openQuiz(rd, rIdx) {
-    showModal(`${rd.name} (${rd.sub})`, rd.q);
-    rd.opts.forEach((opt, i) => {
-      const b = document.createElement('button');
-      b.className = 'quiz-opt'; b.textContent = opt;
-      b.addEventListener('click', () => {
-        if (i === rd.ans) {
-          studiedRooms.add(rIdx); xp += 20; playQuizSound(true); updateHUD();
-          showModal('Sahi Jawab! (+20 XP)', `${rd.name} complete! Studied Rooms: ${studiedRooms.size}/30`);
-        } else {
-          playQuizSound(false);
-          showModal('Galat Jawab — Dobara Try Karein', `Sahi jawab tha: ${rd.opts[rd.ans]}`);
-        }
-      });
-      modalOptions.appendChild(b);
+  function openPanel(title, sec, htmlBody, buttons = []) {
+    clearInterval(panelInt);
+    panelTitle.textContent = title;
+    panelBody.innerHTML = htmlBody;
+    panelActions.innerHTML = '';
+    buttons.forEach(b => {
+      const el = document.createElement('button');
+      el.textContent = b.label; if (b.cls) el.className = b.cls;
+      el.addEventListener('click', b.fn);
+      panelActions.appendChild(el);
     });
+    const closeBtn = document.createElement('button');
+    closeBtn.textContent = 'Close'; closeBtn.className = 'red';
+    closeBtn.addEventListener('click', () => { clearInterval(panelInt); panel.style.display = 'none'; try { window.speechSynthesis.cancel(); } catch (e) {} });
+    panelActions.appendChild(closeBtn);
+    panel.style.display = 'block';
+    let left = sec;
+    panelTimer.textContent = fmtSec(left);
+    if (sec > 0) {
+      panelInt = setInterval(() => {
+        left = Math.max(0, left - 1);
+        panelTimer.textContent = fmtSec(left);
+        if (left === 0) { clearInterval(panelInt); xp += 25; updateHUD(); playSchoolBell(); showToast('Complete! +25 XP'); }
+      }, 1000);
+    }
   }
 
-  function toggleNight() {
-    isNight = !isNight;
-    const btn = document.getElementById('btn-night');
-    btn.classList.toggle('active', isNight); btn.textContent = isNight ? 'Day Mode' : 'Night Lights';
+  function startAssembly() {
+    player.position.set(0, 0, 1); velY = 0;
+    speakVoice('सुप्रभात विद्यार्थियों। अब 2 मिनट की प्रार्थना के बाद राष्ट्रगान होगा।');
+    openPanel(
+      'Morning Assembly (500+ Students)', 120,
+      '<strong>2-Minute Morning Prayer:</strong> Sabhi 504 students apni class line mein (6th to 12th) khade hain.<br>Prarthana ke baad <strong>1-Minute National Anthem (जन गण मन)</strong> play hoga.',
+      [{
+        label: 'Play 1-Min जन गण मन (Anthem)', cls: 'amber',
+        fn: () => {
+          speakVoice('जन गण मन अधिनायक जय हे, भारत भाग्य विधाता। पंजाब सिन्धु गुजरात मराठा, द्राविड़ उत्कल बंग। विन्ध्य हिमाचल यमुना गंगा, उच्छल जलधि तरंग।');
+          openPanel('राष्ट्रगान — जन गण मन (1 Min)', 60, ANTHEM_LYRICS.replace(/\n/g, '<br>'), []);
+        }
+      }]
+    );
+  }
+
+  function startVirtualClass(title, speechText, bodyHtml) {
+    speakVoice(speechText);
+    openPanel(
+      title, 600,
+      bodyHtml + '<br><em>(Aap bench par baithe hain — teacher ki awaaz sunai de rahi hai.)</em>',
+      [{
+        label: 'Teacher Leaves (Noise!)', cls: 'amber',
+        fn: () => {
+          playClassNoise();
+          showToast('Teacher bahar gaye — Class mein bachche shor macha rahe hain!');
+          panelBody.innerHTML = '<strong>Teacher bahar gaye hain!</strong> Poori 100-student class mein halki baatchit aur shor ho raha hai. Shanti se baithein.';
+        }
+      }]
+    );
+  }
+
+  const interactables = [
+    { label: 'Sit & Attend Class 11 PCM (Virtual Voice)', x: -11, z: -22, y: 9.6, r: 8.0,
+      fn: () => startVirtualClass('Class 11 PCM — Virtual Lecture (10m)', 'स्वागत है बच्चों। आज हम न्यूटन का द्वितीय नियम F बराबर m गुणा a पढ़ेंगे।', '<strong>Newton 2nd Law:</strong> F = m × a<br><strong>Kinematics:</strong> v = u + at, s = ut + ½at²') },
+    { label: 'Sit & Attend Class 6–8 (Virtual Voice)', x: -11, z: -22, y: 5.2, r: 8.0,
+      fn: () => startVirtualClass('Class 6–8 — Science & Maths (10m)', 'बच्चों, पानी का रासायनिक सूत्र H2O होता है और पौधे CO2 से भोजन बनाते हैं।', '<strong>Science:</strong> Water = H₂O, Photosynthesis uses CO₂.') },
+    { label: 'Sit & Attend Class 9–10 (Virtual Voice)', x: 11, z: -22, y: 5.2, r: 8.0,
+      fn: () => startVirtualClass('Class 9–10 — Physics (10m)', 'आज हम ओम का नियम V बराबर I गुणा R सीखेंगे।', '<strong>Ohm Law:</strong> V = I × R<br><strong>Trigonometry:</strong> sin²θ + cos²θ = 1') },
+    { label: 'Principal Announcement Mic', x: 0, z: -22, y: 0.8, r: 6.0,
+      fn: () => {
+        playSchoolBell();
+        speakVoice('सभी विद्यार्थी ध्यान दें। प्रधानाचार्य की ओर से सूचना: आज दोपहर लंच 2 घंटे बाद होगा और कक्षा 6 से 8 तक के लिए निःशुल्क भोजन उपलब्ध है।');
+        showToast('PA Speaker: Principal Announcement playing on all floors!');
+      }
+    },
+    { label: 'Hall Cultural Program (Sabhagar)', x: -14, z: -22, y: 0.8, r: 6.5,
+      fn: () => openPanel('स्वामी विवेकानन्द सभागार — Programs', 180, '<strong>Upcoming Events:</strong><br>• Science Exhibition 2025<br>• Annual Cultural Function &amp; Debate<br>• Quiz &amp; Robotics Showcase', []) }
+  ];
+
+  // Buttons
+  document.getElementById('btn-assembly').addEventListener('click', startAssembly);
+  document.getElementById('btn-announce').addEventListener('click', () => interactables[3].fn());
+  document.getElementById('btn-hall').addEventListener('click', () => interactables[4].fn());
+  document.getElementById('btn-lunch').addEventListener('click', () => {
+    minutes = 11 * 60; updateHUD(); playSchoolBell();
+    player.position.set(31.5, 0, 6); velY = 0;
+    openPanel('मध्याह्न भोजन (Free Govt Lunch — 2 hrs)', 120,
+      '<strong>Rule:</strong> Sarkari school rule ke mutabik free Mid-Day Meal <strong>keval Class 6th se 8th</strong> ke students ke liye hai. Sabhi students tiffin lekar line mein khade hain!<br><em>Class 9th–12th Canteen ya apna tiffin kha sakte hain.</em>', []);
+  });
+  document.getElementById('btn-next-period').addEventListener('click', () => {
+    minutes += 30; playSchoolBell(); updateHUD();
+    if (minutes - 9 * 60 >= 360) showToast('6 Ghante poore! School Holiday (छुट्टी की घंटी!)');
+    else showToast('Period Bell Rang! Time: ' + fmtClock(minutes));
+  });
+  document.getElementById('btn-night').addEventListener('click', e => {
+    isNight = !isNight; e.target.classList.toggle('active', isNight);
     scene.background = (isNight ? NIGHT_SKY : DAY_SKY).clone(); scene.fog.color.copy(scene.background);
-    ambientLight.intensity = isNight ? 0.32 : 0.78;
-    sunLight.intensity = isNight ? 0.16 : 0.85;
+    ambientLight.intensity = isNight ? 0.30 : 0.80; sunLight.intensity = isNight ? 0.14 : 0.82;
     fairyLights.forEach(b => { b.visible = isNight; });
-    nL1.intensity = nL2.intensity = nL3.intensity = isNight ? 1.4 : 0;
-    showToast(isNight ? 'Night Fairy Lights ON' : 'Day Mode ON');
-  }
+  });
+  document.getElementById('btn-mute').addEventListener('click', e => {
+    muted = !muted; e.target.textContent = muted ? 'Sound: OFF' : 'Sound: ON';
+    if (muted) try { window.speechSynthesis.cancel(); } catch (err) {}
+  });
+  const mapBar = document.getElementById('map-bar');
+  document.getElementById('btn-map').addEventListener('click', () => { mapBar.style.display = mapBar.style.display === 'flex' ? 'none' : 'flex'; });
+  mapBar.querySelectorAll('button[data-tp]').forEach(b => b.addEventListener('click', () => {
+    const [x, y, z] = b.dataset.tp.split(',').map(Number);
+    player.position.set(x, y, z); velY = 0; mapBar.style.display = 'none'; updateHUD(); showToast(b.textContent);
+  }));
 
-  // ==================== INPUT ====================
+  // Inputs
   let dragging = false, lastX = 0, lastY = 0;
   window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase(); keys[k] = true;
     if (!gameStarted) return;
-    if (k === 'e' && activeInteract) activeInteract.action();
-    if (k === ' ' && Math.abs(velY) < 0.01) { velY = 0.25; playTone(320, 0.09); }
-    if (k === 'n') toggleNight();
+    if (k === 'e' && activeInteract) activeInteract.fn();
+    if (k === ' ' && Math.abs(velY) < 0.01) { velY = 0.25; playTone(320, 0.08); }
   });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
   canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
@@ -837,122 +882,73 @@
     lastX = e.clientX; lastY = e.clientY;
   });
   window.addEventListener('pointerup', () => { dragging = false; });
-
   document.querySelectorAll('.dpad button[data-dir]').forEach(btn => {
-    const d = btn.dataset.dir;
-    const set = v => e => { e.preventDefault(); touchDir[d] = v; };
-    btn.addEventListener('pointerdown', set(true));
-    btn.addEventListener('pointerup', set(false));
-    btn.addEventListener('pointerleave', set(false));
-    btn.addEventListener('pointercancel', set(false));
+    const d = btn.dataset.dir, s = v => e => { e.preventDefault(); touchDir[d] = v; };
+    btn.addEventListener('pointerdown', s(true)); btn.addEventListener('pointerup', s(false)); btn.addEventListener('pointerleave', s(false));
   });
-  document.getElementById('btn-jump').addEventListener('click', () => { if (Math.abs(velY) < 0.01) { velY = 0.25; playTone(320, 0.09); } });
-  document.getElementById('btn-interact').addEventListener('click', () => {
-    if (activeInteract) activeInteract.action();
-    else showToast('Kisi bhi Room ya Teacher ke paas jayein!');
-  });
-  interactBanner.addEventListener('click', () => { if (activeInteract) activeInteract.action(); });
-  document.getElementById('btn-night').addEventListener('click', toggleNight);
-  document.getElementById('btn-mute').addEventListener('click', e => { muted = !muted; e.target.textContent = muted ? 'Sound: OFF' : 'Sound: ON'; });
-
-  const mapBar = document.getElementById('map-bar');
-  document.getElementById('btn-map').addEventListener('click', () => {
-    mapBar.style.display = mapBar.style.display === 'flex' ? 'none' : 'flex';
-  });
-  mapBar.querySelectorAll('button[data-tp]').forEach(b => {
-    b.addEventListener('click', () => {
-      const [x, y, z] = b.dataset.tp.split(',').map(Number);
-      player.position.set(x, y, z); velY = 0; mapBar.style.display = 'none';
-      playTone(440, 0.1, 'triangle', 0.06); updateHUD(); showToast(b.textContent);
-    });
-  });
+  document.getElementById('btn-jump').addEventListener('click', () => { if (Math.abs(velY) < 0.01) velY = 0.25; });
+  document.getElementById('btn-interact').addEventListener('click', () => { if (activeInteract) activeInteract.fn(); });
+  document.getElementById('interact-banner').addEventListener('click', () => { if (activeInteract) activeInteract.fn(); });
 
   document.getElementById('start-btn').addEventListener('click', () => {
-    ensureAudio(); playBell(); gameStarted = true;
-    startScreen.style.display = 'none'; hud.style.display = 'block'; controlsLayer.style.display = 'flex';
-    updateHUD(); showToast('Welcome! Main Gate se andar aayein — 30 Rooms Ready!');
+    ensureAudio(); playSchoolBell(); gameStarted = true;
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('hud').style.display = 'block';
+    document.getElementById('controls-layer').style.display = 'flex';
+    updateHUD(); showToast('Welcome! Main Gate se andar aayein — Assembly mein 500+ students ready!');
   });
 
   function isBlocked(nx, ny, nz) {
-    if (nx < -37.5 || nx > 37.5 || nz < -25.2 || nz > 41.2) return true;
+    if (nx < -44.5 || nx > 44.5 || nz < -56 || nz > 51) return true;
     const rad = 0.48;
     for (const c of wallColliders) {
-      if (ny + 1.5 > c.minY && ny + 0.35 < c.maxY) {
-        if (nx + rad > c.minX && nx - rad < c.maxX && nz + rad > c.minZ && nz - rad < c.maxZ) return true;
-      }
+      if (ny + 1.5 > c.minY && ny + 0.35 < c.maxY && nx + rad > c.minX && nx - rad < c.maxX && nz + rad > c.minZ && nz - rad < c.maxZ) return true;
     }
     return false;
   }
 
-  // ==================== LOOP ====================
   let t = 0;
   function animate() {
     requestAnimationFrame(animate); t += 0.016;
     flagGroup.rotation.y = Math.sin(t * 2.5) * 0.18;
+    for (const f of fans) f.rotation.y += 0.15;
+    for (const d of cctvDots) d.visible = Math.floor(t * 2) % 2 === 0;
+    // Animate arriving teacher car & cycling student
+    movingTeacherCar.position.z = 58 - ((t * 4.5) % 45);
+    cyclingStudent.position.x = -12 + ((t * 3.8) % 26);
 
-    if (gameStarted && modalBackdrop.style.display !== 'flex') {
+    if (gameStarted) {
       const fwd = (keys['w'] || keys['arrowup'] || touchDir.up ? 1 : 0) - (keys['s'] || keys['arrowdown'] || touchDir.down ? 1 : 0);
       const side = (keys['d'] || keys['arrowright'] || touchDir.right ? 1 : 0) - (keys['a'] || keys['arrowleft'] || touchDir.left ? 1 : 0);
-      let moving = false;
+      let mv = false;
       if (fwd !== 0 || side !== 0) {
-        moving = true;
-        const speed = energy > 10 ? 0.25 : 0.14;
+        mv = true;
         const sy = Math.sin(camYaw), cy = Math.cos(camYaw);
-        const mx = -sy * fwd + cy * side, mz = -cy * fwd - sy * side;
-        const len = Math.hypot(mx, mz) || 1;
-        const dx = (mx / len) * speed, dz = (mz / len) * speed;
+        const mx = -sy * fwd + cy * side, mz = -cy * fwd - sy * side, ln = Math.hypot(mx, mz) || 1;
+        const dx = (mx / ln) * 0.28, dz = (mz / ln) * 0.28;
         if (!isBlocked(player.position.x + dx, player.position.y, player.position.z)) player.position.x += dx;
         if (!isBlocked(player.position.x, player.position.y, player.position.z + dz)) player.position.z += dz;
         player.rotation.y = Math.atan2(dx, dz);
-        energy = Math.max(5, energy - 0.008);
       }
+      const gy = getSupportY(player.position.x, player.position.z, player.position.y);
+      if (player.position.y > gy + 0.05 || velY > 0) { player.position.y += velY; velY -= 0.016; if (player.position.y <= gy) { player.position.y = gy; velY = 0; } }
+      else { player.position.y += (gy - player.position.y) * 0.35; velY = 0; }
 
-      const groundY = getSupportY(player.position.x, player.position.z, player.position.y);
-      if (player.position.y > groundY + 0.05 || velY > 0) {
-        player.position.y += velY; velY -= 0.016;
-        if (player.position.y <= groundY) { player.position.y = groundY; velY = 0; }
-      } else {
-        player.position.y += (groundY - player.position.y) * 0.35;
-        velY = 0;
-      }
+      const ud = player.userData, sw = mv ? Math.sin(t * 10) * 0.55 : 0;
+      ud.legL.rotation.x = sw; ud.legR.rotation.x = -sw; ud.armL.rotation.x = -sw * 0.7; ud.armR.rotation.x = sw * 0.7;
 
-      const ud = player.userData, sw = moving ? Math.sin(t * 10) * 0.55 : 0;
-      ud.legL.rotation.x = sw; ud.legR.rotation.x = -sw; ud.armL.rotation.x = -sw * 0.75; ud.armR.rotation.x = sw * 0.75;
-
-      // Nearest zone / room name
       activeInteract = null;
-      let bestD = 99;
       for (const it of interactables) {
-        if (Math.abs(player.position.y - it.y) > 2.2) continue;
-        const d = Math.hypot(player.position.x - it.x, player.position.z - it.z);
-        if (d < it.r && d < bestD) { bestD = d; activeInteract = it; }
+        if (Math.abs(player.position.y - it.y) < 2.2 && Math.hypot(player.position.x - it.x, player.position.z - it.z) < it.r) { activeInteract = it; break; }
       }
-      if (activeInteract) {
-        interactBanner.textContent = activeInteract.label + ' (Tap / E)';
-        interactBanner.style.display = 'block';
-        document.getElementById('zone-name').textContent = activeInteract.label;
-      } else {
-        interactBanner.style.display = 'none';
-        if (player.position.z > 30) {
-          document.getElementById('zone-name').textContent = player.position.x > 13 ? 'Cycle Stand (साइकिल स्टैंड)' : 'Main Gate (मुख्य द्वार)';
-        } else if (player.position.z > 23) {
-          document.getElementById('zone-name').textContent = 'Inner Small Gate (छोटा गेट)';
-        } else if (player.position.y > 0.5) {
-          document.getElementById('zone-name').textContent = 'School Verandah (बरामदा)';
-        } else {
-          document.getElementById('zone-name').textContent = player.position.x < -18 ? 'Playground (खेल का मैदान)' : 'Central Courtyard (आंगन)';
-        }
-      }
-      if (Math.random() < 0.06) updateHUD();
+      const ib = document.getElementById('interact-banner');
+      if (activeInteract) { ib.textContent = activeInteract.label + ' (Tap / E)'; ib.style.display = 'block'; } else ib.style.display = 'none';
+      if (Math.random() < 0.05) updateHUD();
     }
 
-    const dist = 6.8;
-    const cx = player.position.x + Math.sin(camYaw) * Math.cos(camPitch) * dist;
-    const cy = player.position.y + 2.3 + Math.sin(camPitch) * dist;
-    const cz = player.position.z + Math.cos(camYaw) * Math.cos(camPitch) * dist;
-    camera.position.lerp(new THREE.Vector3(cx, cy, cz), 0.16);
+    const dist = 7.4;
+    camera.position.lerp(new THREE.Vector3(player.position.x + Math.sin(camYaw) * Math.cos(camPitch) * dist, player.position.y + 2.4 + Math.sin(camPitch) * dist, player.position.z + Math.cos(camYaw) * Math.cos(camPitch) * dist), 0.16);
     camera.lookAt(player.position.x, player.position.y + 1.4, player.position.z);
-
     renderer.render(scene, camera);
   }
   animate();

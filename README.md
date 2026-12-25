@@ -1,17 +1,18 @@
-# PM SHREE राजकीय क्वीन्स इण्टर कालेज, वाराणसी — 3D Campus (v2: 30 Walkable Rooms)
+# PM SHREE राजकीय क्वीन्स इण्टर कालेज, वाराणसी — Ultimate 3D School Simulator (v4)
 
-A complete 3-floor 3D browser game built with **HTML5, CSS, JavaScript, and Three.js (r128)** modeled after **PM SHREE Government Queen's Inter College, Lahurabir, Varanasi**.
+A full 3D campus simulator built with **HTML5, CSS, JavaScript, and Three.js (r128)** modeled after **PM SHREE Government Queen's Inter College, Lahurabir, Varanasi**.
 
-## What's New in v2
-- **30 Real Walkable Interior Rooms** across 3 floors (10 rooms per floor, zero fake black boxes!)
-- **Open Verandah (बरामदा)** on every floor with pillars, maroon railings & Hindi signboards
-- **Real 3D Staircases (सीढ़ियाँ)** on Left & Right wings connecting Courtyard → Ground → 1st → 2nd Floor
-- **Principal Office (प्रधानाचार्य कक्ष)** & **Swami Vivekananda Sabhagar** built **INSIDE** the school
-- **Small Inner Gate (छोटा गेट)** inside the Main Gate
-- **Cycle Stand (साइकिल स्टैंड)** with shed roof & 12 3D bicycles
-- Every room has desks, blackboard, a Teacher NPC, and an interactive Study Quiz (`Rooms: X/30`)
-- Playable student character: white shirt, blue tie, blue uniform jeans & backpack
-- Day / Night Mode with festive Golden Fairy Lights
+## Features Included
+- **Ground Floor:** Only **Principal Office** (with PA Announcement Mic), **Admin/Staff Office**, and **Swami Vivekananda Sabhagar (Programs Hall)** — zero classrooms on the ground floor!
+- **Indoor Staircases (अंदर सीढ़ियाँ):** Placed inside the building connecting Ground → 1st Floor → 2nd Floor
+- **100-Seat Big Classrooms (1st & 2nd Floor):** 6 rotating ceiling fans, 4 LED tube lights, CCTV camera (blinking recording dot), PA speaker horn, green blackboard & interactive benches
+- **Virtual Class with Real Teacher Voice (`speechSynthesis`) + Classroom Noise** when the teacher leaves
+- **504 Animated Assembly Students (`InstancedMesh`)** standing in class lines (6th–12th) with varied heights, skin tones & uniforms
+- **Morning Assembly:** 2-minute Prayer + 1-minute **National Anthem (जन गण मन)** official Hindi lyrics
+- **6-Hour School Schedule:** Bell every 30 minutes, **Free Mid-Day Meal (MDM) Lunch after 2 hours (Class 6–8 only)** with tiffin line, and Holiday dismissal
+- **Vehicles & Parking:** Arriving Teacher Car, cycling student, **Cycle Stand**, **Bike & Scooty Stand**
+- **Washroom, Water Cooler, Trees & Attached Boys Hostel (`राजकीय क्वीन्स छात्रावास`)**
+- **Day / Night Mode** with festive Golden Fairy Lights
 
 ## Run on GitHub Pages
 1. Extract this ZIP and upload `index.html` + `README.md` to your GitHub repo.
