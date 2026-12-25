@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PM SHREE राजकीय क्वीन्स इण्टर कालेज वाराणसी — 3D School Explorer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #1e293b; color: #f8fafc; }
+  #game-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+  /* Start Screen */
+  #start-screen {
+    position: fixed; inset: 0; z-index: 50;
+    background: linear-gradient(135deg, rgba(127, 29, 29, 0.94), rgba(15, 23, 42, 0.96));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; backdrop-filter: blur(6px);
+  }
+  .badge { background: #f59e0b; color: #1e293b; font-weight: 800; font-size: 12px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  #start-screen h1 { font-size: clamp(22px, 5vw, 38px); font-weight: 800; line-height: 1.2; color: #fef3c7; margin-bottom: 6px; }
+  #start-screen h2 { font-size: clamp(14px, 3vw, 20px); font-weight: 600; color: #fde68a; margin-bottom: 16px; }
+  .feature-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 560px; margin-bottom: 24px; }
+  .chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 5px 12px; font-size: 12px; color: #f1f5f9; }
+  #start-btn {
+    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #ffffff;
+    border: none; border-radius: 14px; padding: 14px 36px; font-size: 18px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 10px 25px rgba(234, 88, 12, 0.45); transition: transform 0.15s;
+  }
+  #start-btn:hover { transform: scale(1.04); }
+  #start-btn:active { transform: scale(0.97); }
+  .hint-small { margin-top: 14px; font-size: 12px; color: #cbd5e1; max-width: 480px; }
+
+  /* HUD */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; display: none; }
+  .hud-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 12px; gap: 10px; flex-wrap: wrap;
+  }
+  .hud-card {
+    background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
+    padding: 8px 14px; pointer-events: auto;
+  }
+  .zone-title { font-size: 15px; font-weight: 800; color: #fde68a; }
+  .zone-sub { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+  .stats-row { display: flex; gap: 14px; align-items: center; font-size: 13px; font-weight: 700; }
+  .stat-xp { color: #38bdf8; }
+  .stat-en { color: #4ade80; }
+  .stat-loc { color: #fbbf24; }
+  .top-btns { display: flex; gap: 6px; margin-top: 6px; }
+  .mini-btn {
+    background: rgba(255,255,255,0.14); color: #f8fafc; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .mini-btn:hover { background: rgba(255,255,255,0.24); }
+  .mini-btn.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+
+  /* Interaction Prompt */
+  #interact-banner {
+    position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.9); border: 2px solid #f59e0b; color: #fef3c7;
+    padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    display: none; pointer-events: auto; cursor: pointer; z-index: 15;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4); white-space: nowrap;
+  }
+
+  /* Quick Teleport Drawer */
+  #map-bar {
+    position: fixed; top: 96px; left: 12px; display: none; flex-direction: column; gap: 5px;
+    background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 12px; padding: 10px; pointer-events: auto; z-index: 20; max-width: 210px;
+  }
+  #map-bar button {
+    background: rgba(255,255,255,0.1); color: #f8fafc; border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  #map-bar button:hover { background: rgba(245, 158, 11, 0.35); }
+
+  /* Controls */
+  .controls-layer {
+    position: fixed; bottom: 16px; left: 16px; right: 16px;
+    display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+  }
+  .dpad {
+    display: grid; grid-template-columns: 48px 48px 48px; grid-template-rows: 48px 48px 48px;
+    gap: 5px; pointer-events: auto;
+  }
+  .dpad button, .action-btn {
+    background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255,255,255,0.28);
+    color: #fff; font-size: 18px; font-weight: 800; border-radius: 12px;
+    cursor: pointer; touch-action: none; backdrop-filter: blur(4px);
+  }
+  .dpad button:active, .action-btn:active { background: #f59e0b; color: #0f172a; }
+  .dpad-empty { pointer-events: none; opacity: 0; }
+  .actions { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+  .action-btn { padding: 12px 18px; font-size: 13px; border-radius: 999px; }
+  .action-btn.primary { background: rgba(234, 88, 12, 0.88); border-color: #fdba74; }
+
+  /* Toast */
+  #toast {
+    position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.92); color: #fef08a; border: 1px solid #facc15;
+    padding: 8px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    z-index: 40; display: none; pointer-events: none;
+  }
+
+  /* Modal (Quiz / Info / Principal / Canteen) */
+  #modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 60;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  #modal-card {
+    background: #0f172a; border: 2px solid #f59e0b; border-radius: 18px;
+    max-width: 460px; width: 100%; padding: 20px; color: #f8fafc;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  #modal-title { font-size: 19px; font-weight: 800; color: #fde68a; margin-bottom: 6px; }
+  #modal-body { font-size: 14px; line-height: 1.5; color: #e2e8f0; margin-bottom: 14px; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; margin-bottom: 8px;
+    padding: 10px 14px; border-radius: 10px; background: #1e293b; color: #f8fafc;
+    border: 1px solid #475569; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .quiz-opt:hover { background: #334155; border-color: #f59e0b; }
+  .modal-close {
+    background: #f59e0b; color: #0f172a; border: none; border-radius: 10px;
+    padding: 9px 18px; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 6px;
+  }
+  .kbd-hint { font-size: 11px; color: #cbd5e1; text-align: right; margin-top: 4px; }
+  @media (max-width: 600px) { .kbd-hint { display: none; } .dpad { grid-template-columns: 44px 44px 44px; grid-template-rows: 44px 44px 44px; } }
+</style>
+</head>
+<body>
+
+<canvas id="game-canvas"></canvas>
+
+<!-- Start Screen -->
+<div id="start-screen">
+  <div class="badge">3D Campus Explorer</div>
+  <h1>PM SHREE राजकीय क्वीन्स इण्टर कालेज</h1>
+  <h2>लहुराबीर, वाराणसी — 3D School Game</h2>
+  <div class="feature-chips">
+    <span class="chip">Main Gate (Tiranga)</span>
+    <span class="chip">U-Shape Building</span>
+    <span class="chip">Swami Vivekananda Hall</span>
+    <span class="chip">Classrooms &amp; Teachers</span>
+    <span class="chip">Principal Office</span>
+    <span class="chip">Canteen</span>
+    <span class="chip">Playground</span>
+    <span class="chip">Day / Night Fairy Lights</span>
+  </div>
+  <button id="start-btn">स्कूल घूमना शुरू करें (Play)</button>
+  <div class="hint-small">Student Character: White Shirt, Blue Tie, Blue Uniform Jeans &bull; PC: WASD / Arrows + Mouse Drag + E + Space &bull; Mobile: D-Pad &amp; Tap Buttons</div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-top">
+    <div class="hud-card">
+      <div class="zone-title" id="zone-name">Main Gate (मुख्य द्वार)</div>
+      <div class="zone-sub" id="zone-desc">PM SHREE Govt. Queen's Inter College, Varanasi</div>
+      <div class="top-btns">
+        <button class="mini-btn" id="btn-map">Map / Teleport</button>
+        <button class="mini-btn" id="btn-night">Night Lights</button>
+        <button class="mini-btn" id="btn-mute">Sound: ON</button>
+      </div>
+    </div>
+    <div class="hud-card">
+      <div class="stats-row">
+        <span class="stat-xp">Study XP: <span id="xp-val">0</span></span>
+        <span class="stat-en">Energy: <span id="en-val">100</span>%</span>
+        <span class="stat-loc">Explored: <span id="loc-val">1</span>/7</span>
+      </div>
+      <div class="kbd-hint">WASD/Arrows: Walk &bull; Drag: Camera &bull; Space: Jump &bull; E: Talk/Study &bull; N: Night</div>
+    </div>
+  </div>
+</div>
+
+<div id="map-bar">
+  <button data-tp="0,24">Main Gate (मुख्य द्वार)</button>
+  <button data-tp="0,6">Central Courtyard (आंगन)</button>
+  <button data-tp="-11,-11">Swami Vivekananda Hall</button>
+  <button data-tp="0,-13">Principal Office (प्रधानाचार्य)</button>
+  <button data-tp="13,-8">Class 11 PCM Room</button>
+  <button data-tp="18,12">Canteen (कैंटीन)</button>
+  <button data-tp="-22,12">Playground (खेल का मैदान)</button>
+</div>
+
+<button id="interact-banner">Press E / Tap — Interact</button>
+<div id="toast"></div>
+
+<!-- Touch / On-screen Controls -->
+<div class="controls-layer" id="controls-layer" style="display:none;">
+  <div class="dpad">
+    <div class="dpad-empty"></div>
+    <button data-dir="up">&#9650;</button>
+    <div class="dpad-empty"></div>
+    <button data-dir="left">&#9664;</button>
+    <button data-dir="down">&#9660;</button>
+    <button data-dir="right">&#9654;</button>
+    <div class="dpad-empty"></div>
+    <div class="dpad-empty"></div>
+    <div class="dpad-empty"></div>
+  </div>
+  <div class="actions">
+    <button class="action-btn primary" id="btn-interact">Talk / Study (E)</button>
+    <button class="action-btn" id="btn-jump">Jump (Space)</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal-backdrop">
+  <div id="modal-card">
+    <div id="modal-title">Title</div>
+    <div id="modal-body">Body</div>
+    <div id="modal-options"></div>
+    <button class="modal-close" id="modal-close-btn">Close</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  // ==================== AUDIO SYNTH (Web Audio API) ====================
+  let audioCtx = null;
+  let muted = false;
+  function ensureAudio() {
+    if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  }
+  function playTone(freq, dur, type = 'sine', vol = 0.08) {
+    if (muted || !audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  }
+  function playBell() {
+    playTone(880, 0.35, 'triangle', 0.12);
+    setTimeout(() => playTone(660, 0.45, 'triangle', 0.1), 180);
+  }
+  function playQuizSound(correct) {
+    if (correct) {
+      playTone(523.25, 0.14, 'sine', 0.1);
+      setTimeout(() => playTone(659.25, 0.14, 'sine', 0.1), 110);
+      setTimeout(() => playTone(783.99, 0.25, 'sine', 0.12), 220);
+    } else {
+      playTone(220, 0.25, 'sawtooth', 0.08);
+      setTimeout(() => playTone(185, 0.3, 'sawtooth', 0.08), 160);
+    }
+  }
+
+  // ==================== PROCEDURAL SIGN TEXTURES ====================
+  function makeSignTexture(text, subText, bg, fg, border, w = 512, h = 128, fontSize = 36) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    if (border) {
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, w - 8, h - 8);
+    }
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `bold ${fontSize}px sans-serif`;
+    ctx.fillText(text, w / 2, subText ? h * 0.40 : h * 0.52);
+    if (subText) {
+      ctx.font = `bold ${Math.round(fontSize * 0.55)}px sans-serif`;
+      ctx.fillText(subText, w / 2, h * 0.74);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function makeBoardTexture(lines) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 256;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#14532d';
+    ctx.fillRect(0, 0, 512, 256);
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(7, 7, 498, 242);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.textAlign = 'left';
+    lines.forEach((line, i) => ctx.fillText(line, 30, 52 + i * 44));
+    const tex = new THREE.CanvasTexture(c);
+    return tex;
+  }
+
+  function makeTileTexture(c1, c2, count = 8) {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext('2d');
+    const step = 256 / count;
+    for (let y = 0; y < count; y++) {
+      for (let x = 0; x < count; x++) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? c1 : c2;
+        ctx.fillRect(x * step, y * step, step, step);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(8, 8);
+    return tex;
+  }
+
+  // ==================== SCENE, CAMERA, RENDERER ====================
+  const canvas = document.getElementById('game-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const DAY_SKY = new THREE.Color(0xcce6f4);
+  const NIGHT_SKY = new THREE.Color(0x0b1021);
+  scene.background = DAY_SKY.clone();
+  scene.fog = new THREE.Fog(0xcce6f4, 48, 120);
+
+  const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.2, 200);
+
+  // Lights
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+  scene.add(ambientLight);
+  const sunLight = new THREE.DirectionalLight(0xfffbeb, 0.92);
+  sunLight.position.set(22, 36, 26);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 1024;
+  sunLight.shadow.mapSize.height = 1024;
+  sunLight.shadow.camera.left = -38;
+  sunLight.shadow.camera.right = 38;
+  sunLight.shadow.camera.top = 38;
+  sunLight.shadow.camera.bottom = -38;
+  scene.add(sunLight);
+
+  // Shared Palette (matching uploaded school photos)
+  const matCream = new THREE.MeshStandardMaterial({ color: 0xf1dca7, roughness: 0.8 });
+  const matMaroon = new THREE.MeshStandardMaterial({ color: 0x9b2c2c, roughness: 0.78 });
+  const matMaroonDark = new THREE.MeshStandardMaterial({ color: 0x742a2a, roughness: 0.82 });
+  const matSaffron = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.6 });
+  const matTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.6 });
+  const matWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 });
+  const matGreen = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.7 });
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.65 });
+  const matWood = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
+  const matGround = new THREE.MeshStandardMaterial({ map: makeTileTexture('#d6cbb5', '#cfc2a8', 6), roughness: 0.95 });
+  const matGrass = new THREE.MeshStandardMaterial({ color: 0x3b8c40, roughness: 0.92 });
+  const matConcrete = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9 });
+
+  const fairyLights = [];
+  const nightPointLights = [];
+  const colliders = [];
+
+  function addCollider(minX, maxX, minZ, maxZ) {
+    colliders.push({ minX, maxX, minZ, maxZ });
+  }
+
+  function addBox(w, h, d, x, y, z, mat, solid = false) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
+    scene.add(m);
+    if (solid) addCollider(x - w / 2, x + w / 2, z - d / 2, z + d / 2);
+    return m;
+  }
+
+  function addSign(text, subText, x, y, z, rotY, w, h, bg, fg, border, fs = 36) {
+    const tex = makeSignTexture(text, subText, bg, fg, border, 512, 128, fs);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }));
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = rotY;
+    scene.add(mesh);
+    return mesh;
+  }
+
+  // ==================== GROUND & BOUNDARY ====================
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(110, 110), matGround);
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // Outer campus wall
+  addBox(74, 3.2, 0.8, 0, 1.6, -28, matCream, true);   // Back
+  addBox(0.8, 3.2, 58, -37, 1.6, 1, matCream, true);   // Left
+  addBox(0.8, 3.2, 58, 37, 1.6, 1, matCream, true);    // Right
+  addBox(30, 3.2, 0.8, -22, 1.6, 30, matCream, true);  // Front left
+  addBox(30, 3.2, 0.8, 22, 1.6, 30, matCream, true);   // Front right
+
+  // ==================== MAIN GATE (Tiranga + Golden Pillars) ====================
+  addBox(2.2, 8.2, 2.2, -5.8, 4.1, 30, matSaffron, true);
+  addBox(2.2, 8.2, 2.2, 5.8, 4.1, 30, matSaffron, true);
+  addBox(14, 1.8, 2.2, 0, 7.6, 30, matSaffron, false);
+  // Teal Ashoka emblem side strips
+  addBox(2.3, 1.1, 2.3, -5.8, 6.2, 30, matTeal, false);
+  addBox(2.3, 1.1, 2.3, 5.8, 6.2, 30, matTeal, false);
+  // Main Gate Hindi Signboard (front and back)
+  addSign('राजकीय क्वीन्स इण्टर कॉलेज वाराणसी', 'PM SHREE GOVT. QUEENS INTER COLLEGE', 0, 7.6, 31.15, 0, 10.6, 1.4, '#e0f2fe', '#1e3a8a', '#0284c7', 27);
+  addSign('राजकीय क्वीन्स इण्टर कॉलेज वाराणसी', 'सत्यमेव जयते', 0, 7.6, 28.85, Math.PI, 10.6, 1.4, '#e0f2fe', '#1e3a8a', '#0284c7', 27);
+  // Open Tricolor Iron Gates
+  function addGateLeaf(x, z, rotY) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, z);
+    g.rotation.y = rotY;
+    const p1 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.3, 0.16), matSaffron); p1.position.set(2.1, 3.6, 0);
+    const p2 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.3, 0.16), matWhite);   p2.position.set(2.1, 2.3, 0);
+    const p3 = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.4, 0.16), matGreen);   p3.position.set(2.1, 0.95, 0);
+    g.add(p1, p2, p3);
+    scene.add(g);
+  }
+  addGateLeaf(-4.7, 30, -Math.PI * 0.62);
+  addGateLeaf(4.7, 30, -Math.PI * 0.38);
+
+  // ==================== U-SHAPED MAIN SCHOOL BUILDING ====================
+  // Center Wing (3 floors matching 1000078954.jpg)
+  addBox(24, 11.2, 4.5, 0, 5.6, -18, matCream, true);
+  // Maroon recessed facade sections
+  addBox(12, 10.6, 0.4, 0, 5.3, -15.6, matMaroon, false);
+  // Red vertical side towers (matching 1000078953.jpg)
+  addBox(3.4, 12.6, 5.6, -11.5, 6.3, -16.8, matMaroon, true);
+  addBox(3.4, 12.6, 5.6, 11.5, 6.3, -16.8, matMaroon, true);
+  // Cream overhanging roof trim
+  addBox(4.0, 0.6, 6.2, -11.5, 12.7, -16.8, matCream, false);
+  addBox(4.0, 0.6, 6.2, 11.5, 12.7, -16.8, matCream, false);
+  // 5 tall cream vertical pillars across center facade
+  for (let i = -2; i <= 2; i++) {
+    addBox(0.55, 11.2, 0.8, i * 2.8, 5.6, -15.2, matCream, false);
+  }
+  // 2 horizontal floor bands
+  addBox(12.2, 0.5, 0.7, 0, 3.8, -15.3, matCream, false);
+  addBox(12.2, 0.5, 0.7, 0, 7.4, -15.3, matCream, false);
+  // Dark window openings across 3 floors
+  for (let floor = 0; floor < 3; floor++) {
+    for (let col = -1.5; col <= 1.5; col += 1) {
+      addBox(1.8, 1.5, 0.2, col * 2.8, 2.3 + floor * 3.6, -15.35, matDark, false);
+    }
+  }
+  // Iconic Hindi Blue & White Signboard on Ground Floor
+  addSign('राजकीय क्वीन्स इण्टर कालेज वाराणसी।', 'विद्या ददाति विनयम्', 0, 3.7, -14.7, 0, 11.4, 1.25, '#e0f2fe', '#1e3a8a', '#1d4ed8', 32);
+
+  // Raised Front Stage / Veranda Platform
+  addBox(22, 0.6, 3.2, 0, 0.3, -13.9, matConcrete, false);
+  // Circular Red-White-Green Flagpole Pedestal (from 1000078954.jpg)
+  const flagBase1 = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.4, 0.25, 24), matGreen);
+  flagBase1.position.set(0, 0.13, -10.8); scene.add(flagBase1);
+  const flagBase2 = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.25, 24), matWhite);
+  flagBase2.position.set(0, 0.38, -10.8); scene.add(flagBase2);
+  const flagBase3 = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 0.25, 24), matSaffron);
+  flagBase3.position.set(0, 0.63, -10.8); scene.add(flagBase3);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 7.2, 12), matWhite);
+  pole.position.set(0, 4.2, -10.8); scene.add(pole);
+  // Tricolor flag
+  const flagGroup = new THREE.Group();
+  flagGroup.position.set(0.05, 7.1, -10.8);
+  const fl1 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.35, 0.04), matSaffron); fl1.position.set(0.85, 0.35, 0);
+  const fl2 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.35, 0.04), matWhite);   fl2.position.set(0.85, 0, 0);
+  const fl3 = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.35, 0.04), matGreen);   fl3.position.set(0.85, -0.35, 0);
+  flagGroup.add(fl1, fl2, fl3);
+  scene.add(flagGroup);
+
+  // Swami Vivekananda Hall Sign (Left ground floor)
+  addSign('स्वामी विवेकानन्द सभागार', 'Auditorium / Assembly Hall', -8.0, 2.7, -14.7, 0, 4.4, 0.9, '#fef3c7', '#7c2d12', '#b45309', 26);
+
+  // Principal Office Sign (Center-right ground floor)
+  addSign('प्रधानाचार्य कक्ष', 'Principal Office', 7.8, 2.7, -14.7, 0, 3.8, 0.9, '#fee2e2', '#7f1d1d', '#991b1b', 30);
+
+  // Water Cooler & Hand Pump (matching 1000078954.jpg right corner)
+  addBox(2.2, 1.5, 1.2, 10.6, 0.75, -13.0, new THREE.MeshStandardMaterial({ color: 0xfef08a }), true);
+  addBox(2.3, 0.2, 1.3, 10.6, 1.0, -13.0, new THREE.MeshStandardMaterial({ color: 0x86efac }), false);
+
+  // Left Wing (Hall & Classrooms)
+  addBox(4.8, 10.8, 22, -16.5, 5.4, -4, matCream, true);
+  for (let i = 0; i < 6; i++) {
+    addBox(0.5, 10.4, 0.6, -13.9, 5.2, -12 + i * 3.4, matCream, false);
+    addBox(0.3, 2.6, 2.6, -14.0, 1.8, -10.3 + i * 3.4, matMaroonDark, false);
+    addBox(0.3, 2.0, 2.6, -14.0, 5.2, -10.3 + i * 3.4, matDark, false);
+    addBox(0.3, 2.0, 2.6, -14.0, 8.6, -10.3 + i * 3.4, matDark, false);
+  }
+  addSign('सभागार प्रवेश द्वार', 'Swami Vivekananda Hall', -13.7, 3.4, -10.3, Math.PI / 2, 4.0, 0.9, '#fef3c7', '#7f1d1d', '#b45309', 26);
+
+  // Right Wing (Classrooms — Open Front Study Zone!)
+  addBox(4.8, 10.8, 22, 16.5, 5.4, -4, matCream, true);
+  for (let i = 0; i < 6; i++) {
+    addBox(0.5, 10.4, 0.6, 13.9, 5.2, -12 + i * 3.4, matCream, false);
+    addBox(0.3, 2.0, 2.6, 14.0, 5.2, -10.3 + i * 3.4, matDark, false);
+    addBox(0.3, 2.0, 2.6, 14.0, 8.6, -10.3 + i * 3.4, matDark, false);
+  }
+  addSign('कक्षा 11 — PCM', 'Physics • Chemistry • Maths', 13.7, 3.4, -8.5, -Math.PI / 2, 4.2, 0.95, '#dbeafe', '#1e3a8a', '#1d4ed8', 30);
+
+  // Outdoor Smart Classroom Showcase Corner (Desks + Blackboard in front of Right Wing)
+  const boardMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 2.0, 3.8),
+    new THREE.MeshStandardMaterial({ map: makeBoardTexture(['Class 11 PCM — UP Board', 'F = m × a   (Newton 2nd)', 'E = mc²   |   V = I × R', 'sin²θ + cos²θ = 1']), roughness: 0.7 })
+  );
+  boardMesh.position.set(13.6, 2.0, -4.5); scene.add(boardMesh);
+  for (let r = 0; r < 2; r++) {
+    for (let c = 0; c < 2; c++) {
+      addBox(1.1, 0.75, 0.7, 10.2 - r * 2.1, 0.38, -5.8 + c * 2.4, matWood, false);
+      addBox(1.1, 0.45, 0.4, 10.2 - r * 2.1, 0.22, -5.1 + c * 2.4, matDark, false);
+    }
+  }
+
+  // ==================== FAIRY LIGHTS (matching Night Photo 1000078952.jpg) ====================
+  const bulbGeo = new THREE.SphereGeometry(0.13, 6, 6);
+  const bulbMatOff = new THREE.MeshBasicMaterial({ color: 0x334155 });
+  const bulbMatOn = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+
+  function addFairyString(x, z, yTop, count = 6) {
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(bulbGeo, bulbMatOff);
+      m.position.set(x, yTop - i * 1.45, z);
+      m.visible = false;
+      scene.add(m);
+      fairyLights.push(m);
+    }
+  }
+  for (let x = -12; x <= 12; x += 2.4) addFairyString(x, -14.9, 10.9, 6);
+  for (let z = -14; z <= 6; z += 2.5) {
+    addFairyString(-13.7, z, 10.4, 5);
+    addFairyString(13.7, z, 10.4, 5);
+  }
+  const nLight1 = new THREE.PointLight(0xffcf5c, 0, 28); nLight1.position.set(0, 7, -10);
+  const nLight2 = new THREE.PointLight(0xffb74d, 0, 24); nLight2.position.set(-10, 6, -2);
+  const nLight3 = new THREE.PointLight(0xffb74d, 0, 24); nLight3.position.set(10, 6, -2);
+  scene.add(nLight1, nLight2, nLight3);
+  nightPointLights.push(nLight1, nLight2, nLight3);
+
+  // ==================== COURTYARD TREES IN CIRCULAR BRICK PLANTERS ====================
+  function addTree(x, z, planter = true) {
+    if (planter) {
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 0.9, 14), matMaroon);
+      base.position.set(x, 0.45, z); base.castShadow = true; base.receiveShadow = true; scene.add(base);
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.25, 0.14, 14), matWhite);
+      rim.position.set(x, 0.92, z); scene.add(rim);
+      addCollider(x - 1.2, x + 1.2, z - 1.2, z + 1.2);
+    }
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 2.8, 8), matWood);
+    trunk.position.set(x, planter ? 2.1 : 1.4, z); trunk.castShadow = true; scene.add(trunk);
+    const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(1.85, 0), new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.85 }));
+    leaves.position.set(x, planter ? 4.4 : 3.7, z); leaves.castShadow = true; scene.add(leaves);
+  }
+  addTree(-10.5, -5.0);
+  addTree(-10.5, 2.5);
+  addTree(10.5, 2.5);
+  addTree(-30, -8, false);
+  addTree(-30, 22, false);
+  addTree(30, 20, false);
+
+  // ==================== CANTEEN (Right Front Courtyard) ====================
+  addBox(7.2, 4.0, 5.2, 22, 2.0, 14, new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.8 }), true);
+  addBox(8.0, 0.45, 6.2, 22, 4.2, 14, matMaroon, false);
+  addBox(5.2, 1.0, 0.8, 22, 1.0, 11.2, matWood, false); // Counter
+  addSign('कैंटीन (Canteen)', 'Samosa • Chai • Cold Drink', 22, 4.6, 11.0, Math.PI, 5.6, 1.0, '#fef3c7', '#9a3412', '#ea580c', 30);
+
+  // ==================== PLAYGROUND (Left Open Area) ====================
+  const pgLawn = new THREE.Mesh(new THREE.PlaneGeometry(18, 26), matGrass);
+  pgLawn.rotation.x = -Math.PI / 2;
+  pgLawn.position.set(-26, 0.02, 11);
+  pgLawn.receiveShadow = true;
+  scene.add(pgLawn);
+  // Cricket pitch strip
+  const pitch = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 11), new THREE.MeshStandardMaterial({ color: 0xd6b588 }));
+  pitch.rotation.x = -Math.PI / 2; pitch.position.set(-26, 0.04, 11); scene.add(pitch);
+  // Goal / Cricket stumps
+  for (let s = -0.3; s <= 0.31; s += 0.3) {
+    addBox(0.08, 0.9, 0.08, -26 + s, 0.45, 6.0, matSaffron, false);
+    addBox(0.08, 0.9, 0.08, -26 + s, 0.45, 16.0, matSaffron, false);
+  }
+  addSign('खेल का मैदान', 'Playground', -22, 2.5, 22, Math.PI / 4, 3.6, 0.8, '#dcfce7', '#14532d', '#16a34a', 32);
+
+  // ==================== HUMAN CHARACTER BUILDER ====================
+  function createCharacter(opts) {
+    const g = new THREE.Group();
+    const skin = new THREE.MeshStandardMaterial({ color: opts.skin || 0xd69e72, roughness: 0.7 });
+    const shirt = new THREE.MeshStandardMaterial({ color: opts.shirt, roughness: 0.75 });
+    const pants = new THREE.MeshStandardMaterial({ color: opts.pants, roughness: 0.8 });
+    const hair = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.85 });
+
+    // Legs (pivoted at hip)
+    const legGeo = new THREE.BoxGeometry(0.24, 0.78, 0.24);
+    const legL = new THREE.Mesh(legGeo, pants); legL.position.set(-0.15, 0.39, 0); legL.castShadow = true;
+    const legR = new THREE.Mesh(legGeo, pants); legR.position.set(0.15, 0.39, 0); legR.castShadow = true;
+    // Shoes
+    const shoeGeo = new THREE.BoxGeometry(0.26, 0.14, 0.34);
+    const shoeL = new THREE.Mesh(shoeGeo, matDark); shoeL.position.set(-0.15, 0.07, 0.04);
+    const shoeR = new THREE.Mesh(shoeGeo, matDark); shoeR.position.set(0.15, 0.07, 0.04);
+
+    // Torso (White Shirt for student!)
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.78, 0.32), shirt);
+    torso.position.set(0, 1.16, 0); torso.castShadow = true;
+
+    // Blue Tie (for student)
+    if (opts.tie) {
+      const tie = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.50, 0.04), new THREE.MeshStandardMaterial({ color: opts.tie }));
+      tie.position.set(0, 1.24, 0.18);
+      g.add(tie);
+      const collar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.10, 0.34), shirt);
+      collar.position.set(0, 1.54, 0.01);
+      g.add(collar);
+    }
+
+    // Backpack (optional for student)
+    if (opts.bag) {
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.58, 0.22), new THREE.MeshStandardMaterial({ color: 0x1e3a8a }));
+      bag.position.set(0, 1.22, -0.25); bag.castShadow = true;
+      g.add(bag);
+    }
+
+    // Arms
+    const armGeo = new THREE.BoxGeometry(0.18, 0.68, 0.18);
+    const armL = new THREE.Mesh(armGeo, shirt); armL.position.set(-0.40, 1.16, 0); armL.castShadow = true;
+    const armR = new THREE.Mesh(armGeo, shirt); armR.position.set(0.40, 1.16, 0); armR.castShadow = true;
+
+    // Head + Hair
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.44, 0.44), skin);
+    head.position.set(0, 1.82, 0); head.castShadow = true;
+    const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.18, 0.47), hair);
+    hairTop.position.set(0, 2.02, -0.02);
+
+    g.add(legL, legR, shoeL, shoeR, torso, armL, armR, head, hairTop);
+    g.userData = { legL, legR, armL, armR };
+    scene.add(g);
+    return g;
+  }
+
+  // Player Student: White Shirt, Blue Tie, Blue Uniform Jeans, Navy Backpack!
+  const player = createCharacter({
+    shirt: 0xffffff,
+    tie: 0x1d4ed8,
+    pants: 0x1e40af,
+    bag: true
+  });
+  player.position.set(0, 0, 24);
+
+  // NPCs: Principal, Physics Teacher, Maths Teacher, Canteen Uncle
+  const principalNpc = createCharacter({ shirt: 0xe2e8f0, tie: 0x991b1b, pants: 0x334155 });
+  principalNpc.position.set(7.8, 0.6, -12.6);
+
+  const physicsNpc = createCharacter({ shirt: 0xfde68a, pants: 0x1e293b });
+  physicsNpc.position.set(11.6, 0, -4.5);
+  physicsNpc.rotation.y = -Math.PI / 2;
+
+  const mathsNpc = createCharacter({ shirt: 0xbfdbfe, pants: 0x0f172a });
+  mathsNpc.position.set(-8.0, 0.6, -12.6);
+
+  const canteenNpc = createCharacter({ shirt: 0xfed7aa, pants: 0x451a03 });
+  canteenNpc.position.set(22, 0, 10.2);
+
+  // ==================== INTERACTIVE QUIZZES & ZONES ====================
+  const zones = [
+    { id: 'gate', name: 'Main Gate (मुख्य द्वार)', desc: 'PM SHREE Govt. Queen\'s Inter College, Varanasi', x: 0, z: 24, r: 9 },
+    { id: 'courtyard', name: 'Central Courtyard (आंगन)', desc: 'Prayer Ground & Flagpole Pedestal', x: 0, z: 2, r: 10 },
+    { id: 'hall', name: 'Swami Vivekananda Hall', desc: 'Assembly Auditorium & Maths Quiz', x: -9, z: -12, r: 7 },
+    { id: 'principal', name: 'Principal Office (प्रधानाचार्य कक्ष)', desc: 'College History & Guidance', x: 7.8, z: -12, r: 6 },
+    { id: 'class', name: 'Class 11 PCM Room', desc: 'Physics & Chemistry Interactive Study', x: 11, z: -5, r: 6.5 },
+    { id: 'canteen', name: 'School Canteen (कैंटीन)', desc: 'Recharge Energy with Samosa & Chai', x: 22, z: 10, r: 7 },
+    { id: 'playground', name: 'Playground (खेल का मैदान)', desc: 'Cricket Pitch & Open Field', x: -25, z: 11, r: 11 }
+  ];
+
+  const interactables = [
+    {
+      label: 'Talk to Physics Teacher (Class 11)',
+      x: 11.6, z: -4.5, r: 3.5,
+      action: () => openQuiz('Class 11 Physics Quiz', 'Sir: Newton ka 2nd Law of Motion kya hota hai?',
+        ['F = m × a', 'F = m / a', 'P = V × I', 'v = u - gt'], 0, 25, 'Shabaash! Force = mass × acceleration.')
+    },
+    {
+      label: 'Talk to Principal Sir',
+      x: 7.8, z: -12.6, r: 3.5,
+      action: () => openQuiz('Principal Office Challenge', 'Principal: Hamara college Varanasi ke kis area mein sthit hai?',
+        ['Lahurabir (लहुराबीर)', 'Sigra', 'BHU Gate', 'Sarnath'], 0, 30, 'Bahut badhiya! Padhai aur discipline dono zaroori hain.')
+    },
+    {
+      label: 'Swami Vivekananda Hall Quiz',
+      x: -8.0, z: -12.6, r: 3.5,
+      action: () => openQuiz('Swami Vivekananda Hall — Maths', 'Sir: sin²θ + cos²θ ka maan kitna hota hai?',
+        ['0', '1', '2', 'tan θ'], 1, 25, 'Bilkul sahi! Trigonometric identity = 1.')
+    },
+    {
+      label: 'Visit Canteen (Energy +40%)',
+      x: 22, z: 10.2, r: 4.0,
+      action: () => {
+        energy = Math.min(100, energy + 40);
+        updateHUD();
+        playBell();
+        showModal('कैंटीन (Canteen)', 'Aapne garma-garam samosa aur chai li! Energy +40% recharge ho gayi.');
+      }
+    }
+  ];
+
+  let xp = 0;
+  let energy = 100;
+  const visitedZones = new Set(['gate']);
+  let currentZone = zones[0];
+  let activeInteract = null;
+  let isNight = false;
+  let gameStarted = false;
+
+  // ==================== UI HELPERS ====================
+  const startScreen = document.getElementById('start-screen');
+  const hud = document.getElementById('hud');
+  const controlsLayer = document.getElementById('controls-layer');
+  const toastEl = document.getElementById('toast');
+  const interactBanner = document.getElementById('interact-banner');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const modalOptions = document.getElementById('modal-options');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.style.display = 'none'; }, 2600);
+  }
+
+  function updateHUD() {
+    document.getElementById('xp-val').textContent = xp;
+    document.getElementById('en-val').textContent = Math.round(energy);
+    document.getElementById('loc-val').textContent = visitedZones.size;
+    document.getElementById('zone-name').textContent = currentZone.name;
+    document.getElementById('zone-desc').textContent = currentZone.desc;
+  }
+
+  function showModal(title, body, optionsHtml = '') {
+    modalTitle.textContent = title;
+    modalBody.textContent = body;
+    modalOptions.innerHTML = optionsHtml;
+    modalBackdrop.style.display = 'flex';
+  }
+  document.getElementById('modal-close-btn').addEventListener('click', () => {
+    modalBackdrop.style.display = 'none';
+  });
+
+  function openQuiz(title, question, opts, correctIdx, reward, praise) {
+    showModal(title, question);
+    opts.forEach((opt, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-opt';
+      b.textContent = opt;
+      b.addEventListener('click', () => {
+        if (i === correctIdx) {
+          xp += reward;
+          playQuizSound(true);
+          updateHUD();
+          showModal('Sahi Jawab! (+ ' + reward + ' XP)', praise);
+        } else {
+          playQuizSound(false);
+          showModal('Dobara Try Karein', 'Galat option. Sahi jawab tha: ' + opts[correctIdx]);
+        }
+      });
+      modalOptions.appendChild(b);
+    });
+  }
+
+  function toggleNight() {
+    isNight = !isNight;
+    const btn = document.getElementById('btn-night');
+    btn.classList.toggle('active', isNight);
+    btn.textContent = isNight ? 'Day Mode' : 'Night Lights';
+    scene.background = (isNight ? NIGHT_SKY : DAY_SKY).clone();
+    scene.fog.color.copy(scene.background);
+    ambientLight.intensity = isNight ? 0.28 : 0.72;
+    sunLight.intensity = isNight ? 0.16 : 0.92;
+    fairyLights.forEach(b => { b.visible = isNight; b.material = isNight ? bulbMatOn : bulbMatOff; });
+    nightPointLights.forEach(l => { l.intensity = isNight ? 1.35 : 0; });
+    showToast(isNight ? 'Night Fairy Lights ON (Festive View)' : 'Day Mode ON');
+  }
+
+  // ==================== INPUT HANDLING ====================
+  const keys = {};
+  const touchDir = { up: false, down: false, left: false, right: false };
+  let velY = 0;
+  let camYaw = 0;
+  let camPitch = 0.28;
+  let dragging = false;
+  let lastX = 0, lastY = 0;
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (!gameStarted) return;
+    if (k === 'e' && activeInteract) activeInteract.action();
+    if (k === ' ' && player.position.y <= 0.05) { velY = 0.24; playTone(320, 0.1, 'sine', 0.05); }
+    if (k === 'n') toggleNight();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+  window.addEventListener('pointermove', e => {
+    if (!dragging || !gameStarted) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    camYaw -= dx * 0.006;
+    camPitch = Math.max(0.08, Math.min(0.85, camPitch + dy * 0.005));
+  });
+  window.addEventListener('pointerup', () => { dragging = false; });
+
+  document.querySelectorAll('.dpad button[data-dir]').forEach(btn => {
+    const d = btn.dataset.dir;
+    const set = val => e => { e.preventDefault(); touchDir[d] = val; };
+    btn.addEventListener('pointerdown', set(true));
+    btn.addEventListener('pointerup', set(false));
+    btn.addEventListener('pointerleave', set(false));
+    btn.addEventListener('pointercancel', set(false));
+  });
+
+  document.getElementById('btn-jump').addEventListener('click', () => {
+    if (player.position.y <= 0.05) { velY = 0.24; playTone(320, 0.1, 'sine', 0.05); }
+  });
+  document.getElementById('btn-interact').addEventListener('click', () => {
+    if (activeInteract) activeInteract.action();
+    else showToast('Teacher ya Canteen ke paas jaakar Talk dabayein!');
+  });
+  interactBanner.addEventListener('click', () => {
+    if (activeInteract) activeInteract.action();
+  });
+
+  document.getElementById('btn-night').addEventListener('click', toggleNight);
+  document.getElementById('btn-mute').addEventListener('click', e => {
+    muted = !muted;
+    e.target.textContent = muted ? 'Sound: OFF' : 'Sound: ON';
+  });
+  const mapBar = document.getElementById('map-bar');
+  document.getElementById('btn-map').addEventListener('click', () => {
+    mapBar.style.display = mapBar.style.display === 'flex' ? 'none' : 'flex';
+  });
+  mapBar.querySelectorAll('button[data-tp]').forEach(b => {
+    b.addEventListener('click', () => {
+      const [x, z] = b.dataset.tp.split(',').map(Number);
+      player.position.set(x, 0, z);
+      mapBar.style.display = 'none';
+      playTone(440, 0.12, 'triangle', 0.06);
+      showToast('Teleported: ' + b.textContent);
+    });
+  });
+
+  document.getElementById('start-btn').addEventListener('click', () => {
+    ensureAudio();
+    playBell();
+    gameStarted = true;
+    startScreen.style.display = 'none';
+    hud.style.display = 'block';
+    controlsLayer.style.display = 'flex';
+    updateHUD();
+    showToast('Welcome to Queen\'s Inter College, Varanasi!');
+  });
+
+  // ==================== COLLISION CHECK ====================
+  function blocked(nx, nz) {
+    const rad = 0.55;
+    if (nx < -35.5 || nx > 35.5 || nz < -26.5 || nz > 36) return true;
+    for (const c of colliders) {
+      if (nx + rad > c.minX && nx - rad < c.maxX && nz + rad > c.minZ && nz - rad < c.maxZ) return true;
+    }
+    return false;
+  }
+
+  // ==================== GAME LOOP ====================
+  let clockT = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    clockT += 0.016;
+
+    // Gentle flag wave
+    flagGroup.rotation.y = Math.sin(clockT * 2.5) * 0.18;
+
+    if (gameStarted && modalBackdrop.style.display !== 'flex') {
+      const forward = (keys['w'] || keys['arrowup'] || touchDir.up ? 1 : 0) -
+                      (keys['s'] || keys['arrowdown'] || touchDir.down ? 1 : 0);
+      const side = (keys['d'] || keys['arrowright'] || touchDir.right ? 1 : 0) -
+                   (keys['a'] || keys['arrowleft'] || touchDir.left ? 1 : 0);
+
+      let moving = false;
+      if (forward !== 0 || side !== 0) {
+        moving = true;
+        const speed = energy > 10 ? 0.22 : 0.12;
+        const sinY = Math.sin(camYaw), cosY = Math.cos(camYaw);
+        const mx = (-sinY * forward + cosY * side);
+        const mz = (-cosY * forward - sinY * side);
+        const len = Math.hypot(mx, mz) || 1;
+        const dx = (mx / len) * speed;
+        const dz = (mz / len) * speed;
+
+        if (!blocked(player.position.x + dx, player.position.z)) player.position.x += dx;
+        if (!blocked(player.position.x, player.position.z + dz)) player.position.z += dz;
+        player.rotation.y = Math.atan2(dx, dz);
+        energy = Math.max(5, energy - 0.012);
+      }
+
+      // Gravity & jump
+      if (player.position.y > 0 || velY > 0) {
+        player.position.y += velY;
+        velY -= 0.015;
+        if (player.position.y <= 0) { player.position.y = 0; velY = 0; }
+      }
+
+      // Walking animation
+      const ud = player.userData;
+      const swing = moving ? Math.sin(clockT * 10) * 0.55 : 0;
+      ud.legL.rotation.x = swing;
+      ud.legR.rotation.x = -swing;
+      ud.armL.rotation.x = -swing * 0.8;
+      ud.armR.rotation.x = swing * 0.8;
+
+      // Zone detection
+      for (const z of zones) {
+        if (Math.hypot(player.position.x - z.x, player.position.z - z.z) < z.r) {
+          if (currentZone.id !== z.id) {
+            currentZone = z;
+            if (!visitedZones.has(z.id)) {
+              visitedZones.add(z.id);
+              xp += 10;
+              showToast('New Area Explored (+10 XP): ' + z.name);
+            }
+            updateHUD();
+          }
+          break;
+        }
+      }
+
+      // Interactable proximity
+      activeInteract = null;
+      for (const it of interactables) {
+        if (Math.hypot(player.position.x - it.x, player.position.z - it.z) < it.r) {
+          activeInteract = it;
+          break;
+        }
+      }
+      if (activeInteract) {
+        interactBanner.textContent = activeInteract.label + ' (Tap / E)';
+        interactBanner.style.display = 'block';
+      } else {
+        interactBanner.style.display = 'none';
+      }
+    }
+
+    // 3rd-person orbit camera
+    const dist = 7.8;
+    const cx = player.position.x + Math.sin(camYaw) * Math.cos(camPitch) * dist;
+    const cy = player.position.y + 2.4 + Math.sin(camPitch) * dist;
+    const cz = player.position.z + Math.cos(camYaw) * Math.cos(camPitch) * dist;
+    camera.position.lerp(new THREE.Vector3(cx, cy, cz), 0.14);
+    camera.lookAt(player.position.x, player.position.y + 1.4, player.position.z);
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+</script>
+</body>
+</html>
